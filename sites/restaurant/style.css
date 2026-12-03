@@ -153,3 +153,7 @@ h1, h2, h3 { text-transform: uppercase; }
 }
 @media (min-width: 120rem) { :root { --gutter: 96px; } }
 @media (prefers-reduced-motion: reduce) { .bar { transition: none; } .photo--hero, .photo--kitchen { transform: none; } }
+
+/* built artwork for empty photo slots (art.js) */
+.art { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-ink); pointer-events: none; }
+.art svg { width: min(78%, 26rem); height: auto; max-height: 82%; opacity: 0.92; }

@@ -176,3 +176,7 @@ small, .small { font-size: var(--text-sm); font-weight: 500; color: var(--color-
 @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
 .long { display: inline; }
 @media (max-width: 40rem) { .long { display: none; } }
+
+/* built artwork for empty photo slots (art.js) */
+.art { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-ink); pointer-events: none; }
+.art svg { width: min(78%, 26rem); height: auto; max-height: 82%; opacity: 0.92; }

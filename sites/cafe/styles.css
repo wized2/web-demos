@@ -145,3 +145,10 @@
 
 @media (min-width: 1921px) { .hero h1 { font-size: 5.75rem; } }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+
+/* built artwork for empty photo slots (art.js) */
+.art { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-ink); pointer-events: none; }
+.art svg { width: min(78%, 26rem); height: auto; max-height: 82%; opacity: 0.92; }
+.hero__photo .art { place-items: center end; padding-right: 8%; }
+.hero__photo .art svg { width: min(44%, 30rem); opacity: 0.6; }
+@media (max-width: 60rem) { .hero__photo .art { place-items: start center; padding: 16% 0 0; } .hero__photo .art svg { width: min(56%, 18rem); } }

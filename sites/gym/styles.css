@@ -185,3 +185,8 @@ figure { margin: 0; }
   .corner b { font-size: var(--text-2xl); }
   .nav .container { gap: var(--space-md); }
 }
+
+/* built artwork for empty photo slots (art.js) */
+.art { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-ink); pointer-events: none; }
+.art svg { width: min(78%, 26rem); height: auto; max-height: 82%; opacity: 0.92; }
+.hero__visual .art svg { width: 92%; max-height: 90%; }

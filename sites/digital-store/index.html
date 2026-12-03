@@ -32,7 +32,7 @@
 </ul>
 </div>
 <!-- IMAGE SLOT: swap this photo for the client's own. Set the img src, or call hallmarkSlots({hero: "your.jpg"}) -->
-<div class="hero-photo" data-slot="hero" data-alt="Headphones on a stand" data-tone="1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Panasonic%2C_IFA_2018%2C_Berlin_%28P1070144%29.jpg/960px-Panasonic%2C_IFA_2018%2C_Berlin_%28P1070144%29.jpg" alt="black over-ear headphones hanging on a metal stand" fetchpriority="high"><span class="slot-name">Your hero photo</span></div>
+<div class="hero-photo" data-slot="hero" data-alt="Headphones on a stand" data-tone="1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Panasonic%2C_IFA_2018%2C_Berlin_%28P1070144%29.jpg/960px-Panasonic%2C_IFA_2018%2C_Berlin_%28P1070144%29.jpg" alt="black over-ear headphones hanging on a metal stand" fetchpriority="high"></div>
 </div></div>
 
 <section id="shop" aria-labelledby="shop-h"><div class="container">
@@ -244,5 +244,7 @@
 </script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script>window.SLOT_ART = {hero:'headphones',halo:'headphones',bit:'stripes',inuse:'wave'};</script>
+<script src="art.js"></script>
 </body>
 </html>
