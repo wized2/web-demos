@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge Hall Strength Gym</title>
+<meta name="description" content="Forge Hall is a strength gym with coached classes, open floor hours and simple memberships. See the timetable, build a starter week and join.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M7 12h4v8H7zM21 12h4v8h-4zM11 14h10v4H11z' fill='%23c8f23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#top">Forge Hall</a>
+    <ul>
+      <li><a href="#timetable">Timetable</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#starter">Starter week</a></li>
+    </ul>
+    <a class="btn btn--primary" href="#join">Join</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="container">
+    <div>
+      <h1>Strength, coached, from five.</h1>
+      <p class="lead">Classes and open floor in a no-frills hall for lifters.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#join">Join today</a>
+        <a class="btn btn--secondary" href="#timetable">See the timetable</a>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <!-- Swap the photo: replace the img below with your own gym photo (4:3 works best). -->
+      <div data-slot="hero" data-alt="Rubber dumbbells stacked on a gym rack">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Colorful_pile_of_dumbbells_at_the_gym.jpg/1280px-Colorful_pile_of_dumbbells_at_the_gym.jpg" alt="Rubber dumbbells stacked on a gym rack" width="1280" height="960" fetchpriority="high">
+      </div>
+      <div class="corner"><b>5 am</b><span>First class, every weekday</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="timetable">
+  <div class="container">
+    <div class="head">
+      <h2>Timetable</h2>
+      <p>Pick a day and a type. Every class is coached and capped.</p>
+    </div>
+    <div class="row-controls">
+      <div>
+        <span class="label" id="dayLabel">Day</span>
+        <div class="seg day-tabs" id="dayTabs" role="tablist" aria-labelledby="dayLabel"></div>
+      </div>
+      <div>
+        <span class="label" id="typeLabel">Type</span>
+        <div class="seg" id="typeTabs" role="group" aria-labelledby="typeLabel"></div>
+      </div>
+    </div>
+    <ul class="classes" id="classes" aria-live="polite"></ul>
+    <noscript><p class="empty">Timetable needs JavaScript. Weekday classes run 5 am to 8 pm; weekends 8 am to 1 pm.</p></noscript>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="container">
+    <div class="head">
+      <h2>Plans</h2>
+      <div>
+        <div class="seg" id="billing" role="group" aria-label="Billing period">
+          <button type="button" data-b="m" aria-pressed="true">Monthly</button>
+          <button type="button" data-b="y" aria-pressed="false">Annual, two months free</button>
+        </div>
+      </div>
+    </div>
+    <div class="plans" id="planList"></div>
+  </div>
+</section>
+
+<section class="on-ink" id="starter">
+  <div class="container calc">
+    <div>
+      <h2>Build a starter week</h2>
+      <p class="muted note">Answer three things and we lay out your sessions.</p>
+      <form id="calcForm" style="margin-top: var(--space-xl)">
+        <fieldset class="seg-wrap">
+          <legend>Goal</legend>
+          <div class="seg" role="radiogroup" aria-label="Goal" id="goalSeg"></div>
+        </fieldset>
+        <fieldset class="seg-wrap">
+          <legend>Days per week</legend>
+          <div class="seg" role="radiogroup" aria-label="Days per week" id="daysSeg"></div>
+        </fieldset>
+        <fieldset class="seg-wrap">
+          <legend>Experience</legend>
+          <div class="seg" role="radiogroup" aria-label="Experience" id="expSeg"></div>
+        </fieldset>
+      </form>
+    </div>
+    <div class="result" aria-live="polite">
+      <p class="figure" id="resFigure">3 sessions</p>
+      <div class="line">
+        <span><b id="resMin">0</b>minutes a session</span>
+        <span><b id="resTotal">0</b>minutes a week</span>
+        <span><b id="resPlan">Floor</b>plan fits</span>
+      </div>
+      <ol class="week" id="week" style="padding-left:0"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="container join">
+    <div>
+      <h2>Join Forge Hall</h2>
+      <ul class="visit">
+        <li><b>Visit</b>22 Foundry Lane, Unit 5</li>
+        <li><b>Hours</b>Mon to Fri 5 am to 9 pm, weekends 8 am to 2 pm</li>
+        <li><b>Call</b>0300 000 0000</li>
+      </ul>
+    </div>
+    <div id="joinWrap">
+      <form class="form" id="joinForm" novalidate>
+        <div class="two">
+          <div class="field">
+            <label for="jn">Name</label>
+            <input id="jn" name="name" autocomplete="name" required>
+            <p class="err" id="jnE"></p>
+          </div>
+          <div class="field">
+            <label for="jc">Phone or email</label>
+            <input id="jc" name="contact" autocomplete="tel" required>
+            <p class="err" id="jcE"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="jp">Plan</label>
+          <select id="jp" name="plan"></select>
+        </div>
+        <button class="btn btn--primary" type="submit">Request my free first week</button>
+        <p class="muted">Demo form: nothing is sent or stored.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot on-ink">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#top">Forge Hall</a>
+        <p class="muted">Strength training, coached.</p>
+      </div>
+      <div><h3>Gym</h3><ul><li><a href="#timetable">Timetable</a></li><li><a href="#plans">Plans</a></li></ul></div>
+      <div><h3>Start</h3><ul><li><a href="#starter">Starter week</a></li><li><a href="#join">Join</a></li></ul></div>
+      <div><h3>Find us</h3><ul><li>22 Foundry Lane</li><li>0300 000 0000</li></ul></div>
+    </div>
+    <div class="small">
+      <p><strong>Demo website concept.</strong> Name, prices, timetable and address are placeholders.</p>
+      <p>Photograph: <a href="https://commons.wikimedia.org/wiki/File:Colorful_pile_of_dumbbells_at_the_gym.jpg">Ser Amantio di Nicolao</a> (CC BY-SA 4.0, Wikimedia Commons).</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

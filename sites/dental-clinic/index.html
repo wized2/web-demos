@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren &amp; Alder Dental</title>
+<meta name="description" content="Demo website concept for a calm neighbourhood dental clinic: services, the team, hours and an appointment request form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Grenze:wght@400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <div class="container bar__in">
+    <a class="wordmark" href="#top">Wren &amp; Alder</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#team">Dentists</a>
+      <a href="#visit">Hours</a>
+      <a href="#faq">Questions</a>
+      <a class="btn btn--primary" href="#book">Request<span class="long">&nbsp;an appointment</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero__in">
+      <div class="hero__text">
+        <h1>Calm dentistry, by appointment.</h1>
+        <p class="lead">Check-ups, cleaning and fillings in an unhurried room on Marlow Street.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#book">Request an appointment</a>
+          <a class="btn" href="#services">See services</a>
+        </div>
+      </div>
+      <!-- SWAP: replace with a photo of the clinic's own reception or treatment room (portrait, about 4:5). hallmarkSlots({ hero: 'reception.jpg' }) -->
+      <figure class="hero__photo" data-slot="hero" data-alt="The clinic's reception or a treatment room in daylight, portrait">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Window_in_a_cafe_in_San_Gimignano_%2802182%292.jpg/1280px-Window_in_a_cafe_in_San_Gimignano_%2802182%292.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Window_in_a_cafe_in_San_Gimignano_%2802182%292.jpg/960px-Window_in_a_cafe_in_San_Gimignano_%2802182%292.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Window_in_a_cafe_in_San_Gimignano_%2802182%292.jpg/1280px-Window_in_a_cafe_in_San_Gimignano_%2802182%292.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Window_in_a_cafe_in_San_Gimignano_%2802182%292.jpg/1920px-Window_in_a_cafe_in_San_Gimignano_%2802182%292.jpg 1920w" sizes="(min-width: 60rem) 56vw, 100vw" width="3167" height="3892" alt="An open window with potted plants on the sill, framing hills" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <!-- SWAP: full-width photo of the waiting area. -->
+  <figure class="room" data-slot="waiting" data-alt="The clinic's waiting area, wide, natural light">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg/1280px-Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg/960px-Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg/1280px-Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg/1920px-Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg 1920w" sizes="100vw" width="5859" height="3906" alt="A quiet lounge with a daybed, a cane armchair and tall green shutters" loading="lazy">
+  </figure>
+
+  <section class="section" id="services" aria-labelledby="services-h">
+    <div class="container grid">
+      <div class="head-block" style="grid-column: 1 / 5">
+        <h2 id="services-h">What we do</h2>
+        <p class="lead">Six kinds of visit. Open one, then ask for it.</p>
+      </div>
+      <div class="services" id="svc-list">
+        <details class="svc" name="svc" data-service="Check-up and clean">
+          <summary><span class="n">1</span><span>Check-up and clean</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="svc__body"><p>A routine look at teeth and gums, a scale and polish, and advice on looking after your teeth at home.</p><button class="btn" type="button" data-pick>Request this visit</button></div>
+        </details>
+        <details class="svc" name="svc" data-service="Fillings">
+          <summary><span class="n">2</span><span>Fillings</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="svc__body"><p>Repairing a tooth with a tooth-coloured filling, after the dentist has talked you through the options.</p><button class="btn" type="button" data-pick>Request this visit</button></div>
+        </details>
+        <details class="svc" name="svc" data-service="Crowns and bridges">
+          <summary><span class="n">3</span><span>Crowns and bridges</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="svc__body"><p>Restorations made to fit, usually over two visits, with a clear written plan beforehand.</p><button class="btn" type="button" data-pick>Request this visit</button></div>
+        </details>
+        <details class="svc" name="svc" data-service="Whitening">
+          <summary><span class="n">4</span><span>Whitening</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="svc__body"><p>A cosmetic treatment to lighten the shade of your teeth, discussed at a short consultation first.</p><button class="btn" type="button" data-pick>Request this visit</button></div>
+        </details>
+        <details class="svc" name="svc" data-service="Children's visits">
+          <summary><span class="n">5</span><span>Children&rsquo;s visits</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="svc__body"><p>Short, gentle appointments that help young patients get used to the dentist.</p><button class="btn" type="button" data-pick>Request this visit</button></div>
+        </details>
+        <details class="svc" name="svc" data-service="Urgent appointment">
+          <summary><span class="n">6</span><span>Urgent appointment</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="svc__body"><p>Sore, broken or lost a filling? Tell us and we will find the earliest visit we can.</p><button class="btn" type="button" data-pick>Request this visit</button></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band fibre" id="team" aria-labelledby="team-h">
+    <div class="container">
+      <div class="head-block">
+        <h2 id="team-h">Your dentists</h2>
+        <p class="lead">Sample team. Open a card, or ask for a dentist by name.</p>
+      </div>
+      <div class="doctors" id="doctors">
+        <article class="doc" data-doc="Dr. Hale">
+          <h3>Dr. Hale</h3>
+          <p class="role">Principal dentist</p>
+          <p class="doc__more" id="d1" hidden>Sample biography: where they trained, what they enjoy about the work, languages spoken. Replace with the dentist&rsquo;s own words.</p>
+          <div class="doc__foot"><button class="btn btn--text" type="button" data-more aria-expanded="false" aria-controls="d1">More about Dr. Hale</button><button class="btn" type="button" data-ask>Ask for Dr. Hale</button></div>
+        </article>
+        <article class="doc" data-doc="Dr. Reyes">
+          <h3>Dr. Reyes</h3>
+          <p class="role">Family dentist</p>
+          <p class="doc__more" id="d2" hidden>Sample biography: a short, plain paragraph about their approach to nervous patients and children. Replace with their own words.</p>
+          <div class="doc__foot"><button class="btn btn--text" type="button" data-more aria-expanded="false" aria-controls="d2">More about Dr. Reyes</button><button class="btn" type="button" data-ask>Ask for Dr. Reyes</button></div>
+        </article>
+        <article class="doc" data-doc="Dr. Verma">
+          <h3>Dr. Verma</h3>
+          <p class="role">Restorative dentist</p>
+          <p class="doc__more" id="d3" hidden>Sample biography: their training, a particular interest, and when they work. Replace with the dentist&rsquo;s own words.</p>
+          <div class="doc__foot"><button class="btn btn--text" type="button" data-more aria-expanded="false" aria-controls="d3">More about Dr. Verma</button><button class="btn" type="button" data-ask>Ask for Dr. Verma</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="visit-h">
+    <div class="container visit">
+      <div class="head-block">
+        <h2 id="visit-h">Hours and address</h2>
+        <address class="where">
+          <span>12 Marlow Street</span>
+          <span>Sampletown, AB1 2CD</span>
+          <a class="link" href="tel:+440000000000">0000 000 0000</a>
+        </address>
+      </div>
+      <table class="hours" id="hours">
+        <caption class="visually-hidden">Opening hours</caption>
+        <tbody>
+          <tr data-day="1"><th scope="row">Monday</th><td>8:30 to 17:30</td></tr>
+          <tr data-day="2"><th scope="row">Tuesday</th><td>8:30 to 17:30</td></tr>
+          <tr data-day="3"><th scope="row">Wednesday</th><td>8:30 to 17:30</td></tr>
+          <tr data-day="4"><th scope="row">Thursday</th><td>8:30 to 17:30</td></tr>
+          <tr data-day="5"><th scope="row">Friday</th><td>8:30 to 15:00</td></tr>
+          <tr data-day="6"><th scope="row">Saturday</th><td>9:00 to 13:00</td></tr>
+          <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section--band fibre" id="faq" aria-labelledby="faq-h">
+    <div class="container grid">
+      <div class="head-block" style="grid-column: 1 / 5">
+        <h2 id="faq-h">Questions</h2>
+        <p class="lead">Type a word to narrow the list.</p>
+      </div>
+      <div class="faq">
+        <div class="search">
+          <label for="faq-q">Search questions</label>
+          <input id="faq-q" type="search" autocomplete="off" placeholder="For example: cost, children, nervous" aria-controls="faq-list">
+        </div>
+        <div class="faq__list" id="faq-list">
+          <details class="qa"><summary><span>How do I request an appointment?</span><span class="pm" aria-hidden="true"></span></summary><p>Fill in the form below with a service, a date and a time window. The clinic then replies to confirm a time.</p></details>
+          <details class="qa"><summary><span>What should I bring to a first visit?</span><span class="pm" aria-hidden="true"></span></summary><p>A list of any medicines you take, and any earlier dental records or x-rays you have. Arrive a few minutes early to fill in a short form.</p></details>
+          <details class="qa"><summary><span>Do you see children?</span><span class="pm" aria-hidden="true"></span></summary><p>Yes. Children&rsquo;s visits are short and unhurried. Ask for a family appointment in the form.</p></details>
+          <details class="qa"><summary><span>I am nervous about the dentist. Can I say so?</span><span class="pm" aria-hidden="true"></span></summary><p>Please do. Add a note when you request a visit and the team will plan a slower appointment with you.</p></details>
+          <details class="qa"><summary><span>How much does a visit cost?</span><span class="pm" aria-hidden="true"></span></summary><p>Sample answer: prices depend on the treatment. The clinic would list its fee guide here and explain how it agrees a cost before any work begins.</p></details>
+          <details class="qa"><summary><span>Can I change or cancel a request?</span><span class="pm" aria-hidden="true"></span></summary><p>Yes. Call the clinic or reply to its confirmation message, ideally a day ahead, so the time can go to someone else.</p></details>
+          <details class="qa"><summary><span>Is there step-free access?</span><span class="pm" aria-hidden="true"></span></summary><p>Sample answer: the clinic would describe its entrance, parking and any accessibility needs it can plan for.</p></details>
+        </div>
+        <p class="faq__status small" id="faq-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-h">
+    <div class="container book">
+      <div class="book__aside">
+        <div class="head-block">
+          <h2 id="book-h">Request an appointment</h2>
+          <p class="lead">Tell us what you need and when suits. We reply to confirm.</p>
+        </div>
+        <ul class="facts">
+          <li>No payment is taken here.</li>
+          <li>Closed Sundays, mornings only on Saturdays.</li>
+          <li>This demo sends nothing.</li>
+        </ul>
+        <!-- SWAP: a calm photo of the reception desk or treatment room (landscape, about 16:10). -->
+        <figure class="book__photo" data-slot="book" data-alt="Reception desk or a clean surface in the clinic, landscape">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Marble_blocks_pattern_texture.jpg/1280px-Marble_blocks_pattern_texture.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Marble_blocks_pattern_texture.jpg/960px-Marble_blocks_pattern_texture.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Marble_blocks_pattern_texture.jpg/1280px-Marble_blocks_pattern_texture.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Marble_blocks_pattern_texture.jpg/1920px-Marble_blocks_pattern_texture.jpg 1920w" sizes="(min-width: 60rem) 40vw, 100vw" width="3488" height="2616" alt="A pale marble slab with faint ochre veins" loading="lazy">
+        </figure>
+      </div>
+
+      <div id="form-wrap">
+        <form class="form" id="req" novalidate aria-labelledby="book-h">
+          <div class="form__summary" id="sum" role="alert" hidden></div>
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service" required aria-describedby="e-service">
+              <option value="">Choose a service</option>
+              <option>Check-up and clean</option><option>Fillings</option><option>Crowns and bridges</option><option>Whitening</option><option>Children&rsquo;s visits</option><option>Urgent appointment</option>
+            </select>
+            <p class="err" id="e-service"></p>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date" required aria-describedby="e-date">
+              <p class="err" id="e-date"></p>
+            </div>
+            <div class="field">
+              <label for="dentist">Dentist, if you have a choice</label>
+              <select id="dentist" name="dentist">
+                <option value="">No preference</option><option>Dr. Hale</option><option>Dr. Reyes</option><option>Dr. Verma</option>
+              </select>
+              <p class="err"></p>
+            </div>
+          </div>
+          <fieldset class="field" aria-describedby="e-win">
+            <legend>Time window</legend>
+            <div class="seg">
+              <input type="radio" name="win" id="w1" value="Morning"><label for="w1">Morning<span>8:30 to 12:00</span></label>
+              <input type="radio" name="win" id="w2" value="Midday"><label for="w2">Midday<span>12:00 to 15:00</span></label>
+              <input type="radio" name="win" id="w3" value="Late afternoon"><label for="w3">Late afternoon<span>15:00 to 17:30</span></label>
+            </div>
+            <p class="err" id="e-win"></p>
+          </fieldset>
+          <div class="row2">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+              <p class="err" id="e-name"></p>
+            </div>
+            <div class="field">
+              <label for="contact">Email or phone</label>
+              <input id="contact" name="contact" type="text" autocomplete="email" required aria-describedby="e-contact">
+              <p class="err" id="e-contact"></p>
+            </div>
+          </div>
+          <div class="actions"><button class="btn btn--primary" type="submit">Send request</button></div>
+          <p class="form__help">Demo form: nothing is sent or stored.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__mast">Wren &amp; Alder Dental</p>
+    <nav class="foot__links" aria-label="Footer">
+      <a class="link" href="#services">Services</a><a class="link" href="#team">Dentists</a><a class="link" href="#visit">Hours</a><a class="link" href="#faq">Questions</a><a class="link" href="#book">Request an appointment</a>
+    </nav>
+    <p><strong>Demo website concept.</strong> Name, address, hours, phone and team are placeholders.</p>
+    <p data-credits>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Window_in_a_cafe_in_San_Gimignano_(02182)2.jpg">Rhododendrites</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg">Basile Morin</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Marble_blocks_pattern_texture.jpg">Titus Tscharntke</a> (public domain), via Wikimedia Commons</p>
+  </div>
+</footer>
+
+<script>
+window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+
+(function () {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* nav retracts on the way down, returns on the way up */
+  const bar = $('#bar'); let lastY = 0;
+  addEventListener('scroll', () => { const y = scrollY; bar.classList.toggle('is-away', y > lastY && y > 240); lastY = y; }, { passive: true });
+  bar.addEventListener('focusin', () => bar.classList.remove('is-away'));
+
+  /* today's row in the hours table */
+  const today = $(`#hours tr[data-day="${new Date().getDay()}"]`); if (today) today.classList.add('is-today');
+
+  const form = $('#req'), svc = $('#service'), dentist = $('#dentist');
+  const jump = () => { $('#book').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setTimeout(() => svc.focus({ preventScroll: true }), 350); };
+
+  /* services accordion: ask for this one */
+  $$('[data-pick]').forEach((b) => b.addEventListener('click', () => { const name = b.closest('[data-service]').dataset.service; const opt = [...svc.options].find((o) => o.textContent.replace(/[‘’]/g, "'") === name); if (opt) svc.value = opt.value || opt.textContent; clearErr(svc); jump(); }));
+
+  /* doctor cards */
+  $$('[data-more]').forEach((b) => b.addEventListener('click', () => { const p = document.getElementById(b.getAttribute('aria-controls')); const open = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!open)); p.hidden = open; b.textContent = (open ? 'More about ' : 'Less about ') + b.closest('[data-doc]').dataset.doc; }));
+  $$('[data-ask]').forEach((b) => b.addEventListener('click', () => { dentist.value = b.closest('[data-doc]').dataset.doc; jump(); }));
+
+  /* FAQ search filter */
+  const qs = $$('.qa'), q = $('#faq-q'), status = $('#faq-status');
+  qs.forEach((d) => { d._s = $('summary span', d); d._p = $('p', d); d._t = d._s.textContent; d._b = d._p.textContent; });
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  q.addEventListener('input', () => {
+    const t = q.value.trim().toLowerCase(); let n = 0;
+    qs.forEach((d) => {
+      const hit = !t || (d._t + ' ' + d._b).toLowerCase().includes(t);
+      d.hidden = !hit; if (hit) n++;
+      d._s.innerHTML = esc(d._t);
+      if (hit && t && d._t.toLowerCase().includes(t)) { const i = d._t.toLowerCase().indexOf(t); d._s.innerHTML = esc(d._t.slice(0, i)) + '<mark>' + esc(d._t.slice(i, i + t.length)) + '</mark>' + esc(d._t.slice(i + t.length)); }
+      if (hit && t && !d._t.toLowerCase().includes(t)) d.open = true; else if (!t) d.open = false;
+    });
+    status.textContent = !t ? '' : n ? `Showing ${n} of ${qs.length} questions.` : `Nothing matches "${q.value.trim()}". Try another word, or call the clinic.`;
+  });
+
+  /* appointment request */
+  const dateEl = $('#date');
+  const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const now = new Date(); dateEl.min = iso(now);
+  const fields = { service: svc, date: dateEl, win: $('#w1'), name: $('#name'), contact: $('#contact') };
+  const errEl = { service: $('#e-service'), date: $('#e-date'), win: $('#e-win'), name: $('#e-name'), contact: $('#e-contact') };
+  function clearErr(el) { const k = Object.keys(fields).find((x) => fields[x] === el); if (!k) return; el.removeAttribute('aria-invalid'); errEl[k].textContent = ''; }
+  function setErr(k, msg) { fields[k].setAttribute('aria-invalid', 'true'); errEl[k].textContent = msg; return k; }
+  function check() {
+    const bad = [], v = (k) => fields[k].value.trim(); Object.keys(fields).forEach((k) => { fields[k].removeAttribute('aria-invalid'); errEl[k].textContent = ''; });
+    const win = form.win.value, d = v('date') ? new Date(v('date') + 'T12:00:00') : null;
+    if (!svc.value) bad.push(setErr('service', 'Choose a service.'));
+    if (!d || isNaN(d)) bad.push(setErr('date', 'Choose a date.'));
+    else if (v('date') < dateEl.min) bad.push(setErr('date', 'Choose today or a later date.'));
+    else if (d.getDay() === 0) bad.push(setErr('date', 'We are closed on Sundays. Choose another day.'));
+    if (!win) bad.push(setErr('win', 'Choose a time window.'));
+    else if (d && d.getDay() === 6 && win !== 'Morning') bad.push(setErr('win', 'Saturdays run 9:00 to 13:00. Choose the morning.'));
+    else if (d && d.getDay() === 5 && win === 'Late afternoon') bad.push(setErr('win', 'On Fridays we close at 15:00. Choose morning or midday.'));
+    if (v('name').length < 2) bad.push(setErr('name', 'Write your name.'));
+    const c = v('contact'); if (!(/^\S+@\S+\.\S+$/.test(c) || c.replace(/\D/g, '').length >= 7)) bad.push(setErr('contact', 'Write an email address or a phone number.'));
+    return bad;
+  }
+  ['input', 'change'].forEach((ev) => form.addEventListener(ev, (e) => { if (e.target.name === 'win') { errEl.win.textContent = ''; } else if (e.target.getAttribute('aria-invalid')) clearErr(e.target); }));
+  const sum = $('#sum');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); const bad = check();
+    if (bad.length) { sum.hidden = false; sum.textContent = bad.length === 1 ? 'One thing needs a look before we can send this.' : `${bad.length} things need a look before we can send this.`; (bad[0] === 'win' ? $('#w1') : fields[bad[0]]).focus(); return; }
+    sum.hidden = true;
+    const d = new Date(fields.date.value + 'T12:00:00');
+    const when = d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const wrap = $('#form-wrap');
+    const rows = [['Service', svc.value], ['Date', when], ['Time window', form.win.value], ['Dentist', dentist.value || 'No preference'], ['Name', fields.name.value.trim()], ['Contact', fields.contact.value.trim()]];
+    wrap.innerHTML = '<div class="slip" tabindex="-1" id="slip"><h3>Request noted</h3><dl>' + rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('') + '</dl><p>This is a demo, so nothing was sent. A real clinic would reply to confirm a time.</p><div class="actions"><button class="btn" type="button" id="again">Make another request</button></div></div>';
+    const slip = $('#slip'); slip.focus();
+    $('#again').addEventListener('click', () => { wrap.innerHTML = ''; wrap.appendChild(form); form.reset(); form.querySelectorAll('.err').forEach((x) => (x.textContent = '')); svc.focus(); });
+  });
+})();
+</script>
+</body>
+</html>

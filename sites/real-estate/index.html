@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattice and Lot, Real Estate</title>
+<meta name="description" content="Lattice and Lot lists homes like specifications: filter by type, bedrooms and price, check the monthly payment, then ask to view.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23222'/%3E%3Cpath d='M6 26V14l10-7 10 7v12z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__row">
+    <a class="brand" href="#top">Lattice &amp; Lot</a>
+    <nav aria-label="Main">
+      <a href="#homes">Homes</a>
+      <a href="#payment">Payment</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn--primary" href="#homes">Browse homes</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1>Homes listed like specifications.</h1>
+      <p class="lead">Filter by what matters, read the numbers, then ask to view.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#homes">Browse homes</a>
+        <a class="btn btn--outline" href="#payment">Check a payment</a>
+      </div>
+    </div>
+    <!-- Plates are generated elevations. To use photographs: put <img src="..."> inside any .plate and it replaces the drawing. -->
+    <a class="card card--link" href="#homes" id="heroCard" aria-label="Featured home">
+      <div class="plate" id="heroPlate" data-slot="featured"></div>
+      <p class="cap" id="heroCap"></p>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="homes">
+  <div class="container">
+    <h2>Homes</h2>
+    <form class="filters" id="filters" onsubmit="return false">
+      <fieldset class="field">
+        <legend>Looking to</legend>
+        <div class="cells" role="radiogroup" id="modeCells"></div>
+      </fieldset>
+      <div class="field">
+        <label for="fType">Type</label>
+        <select id="fType">
+          <option value="any">Any type</option>
+          <option value="house">House</option>
+          <option value="apartment">Apartment</option>
+          <option value="townhouse">Townhouse</option>
+        </select>
+      </div>
+      <fieldset class="field">
+        <legend>Bedrooms</legend>
+        <div class="cells" role="radiogroup" id="bedCells"></div>
+      </fieldset>
+      <div class="field field--range">
+        <label for="fPrice">Up to <output id="fPriceOut" class="mono"></output></label>
+        <input type="range" id="fPrice">
+      </div>
+      <div class="field">
+        <label for="fSort">Sort</label>
+        <select id="fSort">
+          <option value="new">Newest first</option>
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+          <option value="area">Largest first</option>
+        </select>
+      </div>
+    </form>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="spec" id="spec"></ul>
+    <p class="empty" id="empty" hidden>No home matches those filters. Raise the price or set bedrooms to Any.</p>
+  </div>
+</section>
+
+<section class="band" id="payment">
+  <div class="container calc">
+    <div>
+      <h2>Monthly payment</h2>
+      <p class="muted">Move the sliders. The figure updates as you go.</p>
+    </div>
+    <form class="calc__form" id="calcForm" onsubmit="return false">
+      <div class="field"><label for="cPrice">Home price <output id="cPriceO" class="mono"></output></label><input type="range" id="cPrice" min="8000000" max="80000000" step="500000" value="28000000"></div>
+      <div class="field"><label for="cDown">Down payment <output id="cDownO" class="mono"></output></label><input type="range" id="cDown" min="10" max="60" step="5" value="20"></div>
+      <div class="field"><label for="cYears">Term <output id="cYearsO" class="mono"></output></label><input type="range" id="cYears" min="5" max="25" step="1" value="20"></div>
+      <div class="field"><label for="cRate">Interest rate <output id="cRateO" class="mono"></output></label><input type="range" id="cRate" min="6" max="22" step="0.5" value="14"></div>
+    </form>
+    <div class="result" aria-live="polite">
+      <p class="figure" id="pay">Rs 0</p>
+      <p class="muted">a month, principal and interest</p>
+      <ul class="ledger" id="ledger"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="container visit">
+    <div>
+      <h2>Ask to view</h2>
+      <ol class="steps">
+        <li><b>Pick a home</b><span>Open any row in the table above.</span></li>
+        <li><b>Send the request</b><span>Choose a day that suits you.</span></li>
+        <li><b>We confirm</b><span>An agent replies within one working day.</span></li>
+      </ol>
+    </div>
+    <address class="card card--plain">
+      <b>Lattice &amp; Lot</b><br>
+      31 Terrace Road, Suite 2<br>
+      Mon to Sat, 9 am to 6 pm<br>
+      <span class="mono">0300 000 0000</span>
+    </address>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot__row">
+    <p class="brand">Lattice &amp; Lot</p>
+    <p><strong>Demo website concept.</strong> Listings, prices and addresses are placeholders.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dlg__body">
+    <button class="dlg__close" type="button" id="dClose" aria-label="Close">Close</button>
+    <div class="plate" id="dPlate"></div>
+    <div class="dlg__info">
+      <p class="mono" id="dCode"></p>
+      <h3 id="dTitle"></h3>
+      <p id="dDesc"></p>
+      <dl class="facts" id="dFacts"></dl>
+    </div>
+    <div class="dlg__form" id="dFormWrap">
+      <form id="enq" novalidate>
+        <div class="field"><label for="eName">Your name</label><input id="eName" autocomplete="name" required><p class="err" id="eNameE"></p></div>
+        <div class="field"><label for="ePhone">Phone</label><input id="ePhone" autocomplete="tel" inputmode="tel" required><p class="err" id="ePhoneE"></p></div>
+        <div class="field"><label for="eDay">Preferred viewing day</label><select id="eDay"></select></div>
+        <button class="btn btn--primary" type="submit">Request a viewing</button>
+        <p class="muted">Demo form: nothing is sent.</p>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
+<script src="app.js"></script>
+</body>
+</html>

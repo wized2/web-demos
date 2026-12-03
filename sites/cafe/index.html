@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawthorn Lane Coffee</title>
+<meta name="description" content="Specialty coffee, roasted on site. Visit the bar or order ahead and collect without a queue. Demo website concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="container nav__row">
+    <a class="wordmark" href="#top">Hawthorn Lane</a>
+    <nav aria-label="Main" class="nav__links">
+      <a href="#visit">Visit</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order ahead</a>
+    </nav>
+    <p class="open-now" data-open-now aria-live="polite">Hours below</p>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO: Ledge. Swap the photo by changing the img src, or call hallmarkSlots({hero: 'your.jpg'}) -->
+  <section class="hero" id="top">
+    <figure class="hero__photo" data-slot="hero" data-alt="Roasted coffee beans on a dark surface">
+      <!-- CLIENT PHOTO: replace with your own, landscape, 1920 wide or more, dark and close works best -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Roasted_coffee_beans_on_the_surface._01.jpg/1280px-Roasted_coffee_beans_on_the_surface._01.jpg"
+           srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Roasted_coffee_beans_on_the_surface._01.jpg/960px-Roasted_coffee_beans_on_the_surface._01.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Roasted_coffee_beans_on_the_surface._01.jpg/1280px-Roasted_coffee_beans_on_the_surface._01.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Roasted_coffee_beans_on_the_surface._01.jpg/1920px-Roasted_coffee_beans_on_the_surface._01.jpg 1920w"
+           sizes="100vw" width="4898" height="3265" alt="Roasted coffee beans on a dark surface" fetchpriority="high" style="object-position: 50% 40%">
+    </figure>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="container hero__body">
+      <h1>Coffee, unhurried, beside the hedgerow</h1>
+      <p class="lead">Order ahead and your cup is waiting when you walk in.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#order">Order ahead</a>
+        <a class="btn btn--secondary" href="#visit">Hours and address</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT: bento -->
+  <section class="section" id="visit" aria-labelledby="visit-h">
+    <div class="container">
+      <h2 id="visit-h">Come and sit a while</h2>
+      <div class="bento">
+        <article class="tile tile--hours">
+          <h3>Opening hours</h3>
+          <p class="status" data-open-status>Check the times below.</p>
+          <table class="hours" data-hours>
+            <caption class="visually-hidden">Opening hours</caption>
+            <tbody>
+              <tr data-day="1"><th scope="row">Monday</th><td>7:30 am to 5 pm</td></tr>
+              <tr data-day="2"><th scope="row">Tuesday</th><td>7:30 am to 5 pm</td></tr>
+              <tr data-day="3"><th scope="row">Wednesday</th><td>7:30 am to 5 pm</td></tr>
+              <tr data-day="4"><th scope="row">Thursday</th><td>7:30 am to 5 pm</td></tr>
+              <tr data-day="5"><th scope="row">Friday</th><td>7:30 am to 5 pm</td></tr>
+              <tr data-day="6"><th scope="row">Saturday</th><td>8 am to 5 pm</td></tr>
+              <tr data-day="0"><th scope="row">Sunday</th><td>9 am to 3 pm</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <figure class="tile tile--photo tile--stools" data-slot="stools" data-alt="Bentwood stools along the counter">
+          <!-- CLIENT PHOTO: your bar or seating, portrait works best -->
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Barhocker_%28fcm%29.jpg/1280px-Barhocker_%28fcm%29.jpg" width="1465" height="1865" alt="Bentwood bar stools along a counter on a tiled floor" loading="lazy">
+        </figure>
+
+        <figure class="tile tile--photo tile--pour" data-slot="pour" data-alt="Espresso pouring from the machine">
+          <!-- CLIENT PHOTO: the machine or a pour, portrait or square -->
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Espresso_coffee_pouring_from_retro_espresso_machine.jpg/1280px-Espresso_coffee_pouring_from_retro_espresso_machine.jpg" width="4016" height="6016" alt="Espresso streaming from a chrome machine into two glass cups" loading="lazy" style="object-position: 50% 45%">
+        </figure>
+
+        <article class="tile tile--find">
+          <h3>Find us</h3>
+          <address>14 Hawthorn Lane<br>Fernbrook, FB2 4LN</address>
+          <p>Ring ahead on <a href="tel:+440000000000">00000 000000</a>. Bikes lean on the wall by the door.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU: tab filter. Items carry data-cat and data-price; JS adds the Add buttons. -->
+  <section class="section section--band" id="menu" aria-labelledby="menu-h">
+    <div class="container">
+      <div class="menu-head">
+        <h2 id="menu-h">The bar and the shelf</h2>
+        <div class="tabs" role="tablist" aria-label="Menu categories" data-tabs>
+          <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="coffee" tabindex="-1">Coffee</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="bakes" tabindex="-1">Bakes</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="beans" tabindex="-1">Beans</button>
+        </div>
+      </div>
+      <ul class="index" data-menu>
+        <li data-cat="coffee" data-id="flat" data-name="Flat white" data-price="3.80"><div><h3>Flat white</h3><p class="label">Two shots, silky milk</p></div><span class="price num">3.80</span></li>
+        <li data-cat="coffee" data-id="filter" data-name="Filter of the day" data-price="3.20"><div><h3>Filter of the day</h3><p class="label">Slow brewed, ask what is on</p></div><span class="price num">3.20</span></li>
+        <li data-cat="coffee" data-id="cortado" data-name="Cortado" data-price="3.40"><div><h3>Cortado</h3><p class="label">Equal parts, small glass</p></div><span class="price num">3.40</span></li>
+        <li data-cat="coffee" data-id="espresso" data-name="Espresso" data-price="2.80"><div><h3>Espresso</h3><p class="label">The house blend, short</p></div><span class="price num">2.80</span></li>
+        <li data-cat="bakes" data-id="bun" data-name="Cardamom bun" data-price="3.60"><div><h3>Cardamom bun</h3><p class="label">Baked each morning</p></div><span class="price num">3.60</span></li>
+        <li data-cat="bakes" data-id="loaf" data-name="Brown butter loaf" data-price="3.40"><div><h3>Brown butter loaf</h3><p class="label">A thick slice, toasted</p></div><span class="price num">3.40</span></li>
+        <li data-cat="bakes" data-id="scone" data-name="Cheese scone" data-price="3.20"><div><h3>Cheese scone</h3><p class="label">With cultured butter</p></div><span class="price num">3.20</span></li>
+        <li data-cat="beans" data-id="hedge" data-name="Hedge blend, 250g" data-price="11.00"><div><h3>Hedge blend, 250g</h3><p class="label">Round, nutty, everyday</p></div><span class="price num">11.00</span></li>
+        <li data-cat="beans" data-id="single" data-name="Single origin, 250g" data-price="13.50"><div><h3>Single origin, 250g</h3><p class="label">Changes with the season</p></div><span class="price num">13.50</span></li>
+      </ul>
+      <p class="note">Sample menu and prices, replace with yours.</p>
+    </div>
+  </section>
+
+  <!-- ORDER AHEAD: the cream band, the signature -->
+  <section class="section section--cream" id="order" aria-labelledby="order-h">
+    <div class="container order">
+      <div class="order__form">
+        <h2 id="order-h">Order ahead</h2>
+        <p class="lead">Add from the menu, pick a time, and collect at the bar.</p>
+        <form data-order novalidate>
+          <div class="field">
+            <label for="name">Name for the cup</label>
+            <input id="name" name="name" type="text" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="when">Pick up at</label>
+            <select id="when" name="when" data-when></select>
+          </div>
+          <div class="field">
+            <label for="note">A note, if you like</label>
+            <input id="note" name="note" type="text">
+          </div>
+          <p class="help" data-help aria-live="polite"></p>
+          <button class="btn btn--primary" type="submit">Place order</button>
+        </form>
+      </div>
+
+      <aside class="slip" aria-label="Your order">
+        <h3>Your order</h3>
+        <p class="slip__empty" data-empty>Nothing yet. Add something from <a href="#menu">the menu</a>.</p>
+        <ul class="slip__lines" data-lines></ul>
+        <dl class="slip__meta">
+          <div><dt>For</dt><dd data-sum-name>Your name</dd></div>
+          <div><dt>Collect</dt><dd data-sum-when>Choose a time</dd></div>
+        </dl>
+        <p class="slip__total"><span>Total</span> <span class="figure" data-total>0.00</span></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- COMING UP: sample rows -->
+  <section class="section" aria-labelledby="next-h">
+    <div class="container">
+      <h2 id="next-h">What is on next</h2>
+      <ol class="index index--dates">
+        <li><time datetime="2026-12-12">Sat 12 Dec</time><h3>Open cupping</h3><p class="label">Taste three coffees side by side</p></li>
+        <li><time datetime="2026-12-19">Sat 19 Dec</time><h3>Winter blend lands</h3><p class="label">First bags off the roaster</p></li>
+        <li><time datetime="2026-12-24">Thu 24 Dec</time><h3>Early close</h3><p class="label">Doors shut at 1 pm</p></li>
+      </ol>
+      <p class="note">Sample dates, replace with yours.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__mast" aria-hidden="true">Hawthorn Lane</p>
+    <nav class="footer__links" aria-label="Footer"><a href="#visit">Visit</a><a href="#menu">Menu</a><a href="#order">Order ahead</a><a href="tel:+440000000000">Call</a></nav>
+    <p class="footer__line">Demo website concept</p>
+    <p class="footer__line">Hours, address, phone, menu and prices are sample content.</p>
+    <p class="footer__line">Photographs: <a href="https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_on_the_surface._01.jpg">A S M Jobaer</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Barhocker_(fcm).jpg">Frank C. Müller</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Espresso_coffee_pouring_from_retro_espresso_machine.jpg">Shixart1985</a> (CC BY 2.0), via Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

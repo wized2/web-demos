@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angeethi Karahi and BBQ, Karachi</title>
+<meta name="description" content="Demo website concept: charcoal BBQ and wok-fired karahi in Karachi. Reserve a table.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" role="banner">
+  <a class="wordmark" href="#top">Angeethi</a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#menu">Menu</a>
+    <a href="#visit">Visit</a>
+    <a class="btn btn--primary" href="#reserve">Reserve</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <h1><span>Big karahi.</span> <span>Bigger table.</span></h1>
+        <p class="lead">Charcoal BBQ and wok-fired karahi in Karachi, cooked to be shared.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#reserve">Reserve a table</a>
+          <a class="btn" href="#menu">See the menu</a>
+        </div>
+        <p class="hero__status" data-open-status>Open daily from 12:00 pm.</p>
+      </div>
+      <!-- SWAP: replace with the restaurant's own hero photo, e.g. hallmarkSlots({ hero: 'karahi.jpg' }). Wanted: a close shot of the karahi or the grill, 4:5, 1600px wide or more. -->
+      <figure class="photo photo--hero" data-slot="hero" data-alt="A close, hot shot of a karahi or the charcoal grill, 4:5">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Dried_chillies_2.jpg/1280px-Dried_chillies_2.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Dried_chillies_2.jpg/960px-Dried_chillies_2.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Dried_chillies_2.jpg/1280px-Dried_chillies_2.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Dried_chillies_2.jpg/1920px-Dried_chillies_2.jpg 1920w" sizes="(min-width: 60rem) 40vw, 100vw" width="6000" height="4000" alt="A deep pile of dried red chillies" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="menu" aria-labelledby="menu-h">
+    <div class="container">
+      <div class="section-head"><h2 id="menu-h">The menu. Pick your heat.</h2></div>
+      <form class="dial" id="dial" aria-label="Filter the menu" onsubmit="return false">
+        <fieldset>
+          <legend>Heat, up to</legend>
+          <div class="seg seg--heat">
+            <input type="radio" name="heat" id="h0" value="0"><label for="h0">Mild</label>
+            <input type="radio" name="heat" id="h1" value="1"><label for="h1">Medium</label>
+            <input type="radio" name="heat" id="h2" value="2"><label for="h2">Hot</label>
+            <input type="radio" name="heat" id="h3" value="3" checked><label for="h3">Fire</label>
+          </div>
+        </fieldset>
+        <div class="dial__row">
+          <fieldset>
+            <legend>Course</legend>
+            <div class="seg">
+              <input type="radio" name="cat" id="c-all" value="all" checked><label for="c-all">All</label>
+              <input type="radio" name="cat" id="c-karahi" value="karahi"><label for="c-karahi">Karahi</label>
+              <input type="radio" name="cat" id="c-bbq" value="bbq"><label for="c-bbq">BBQ</label>
+              <input type="radio" name="cat" id="c-breads" value="breads"><label for="c-breads">Breads</label>
+              <input type="radio" name="cat" id="c-sides" value="sides"><label for="c-sides">Sides</label>
+              <input type="radio" name="cat" id="c-sweets" value="sweets"><label for="c-sweets">Sweets</label>
+            </div>
+          </fieldset>
+          <label class="check"><input type="checkbox" id="veg"> Vegetarian only</label>
+        </div>
+      </form>
+      <p class="tally" id="tally" role="status" aria-live="polite">Showing all 18 dishes.</p>
+      <ul class="menu" id="menu-list">
+        <li data-cat="karahi" data-heat="2" data-veg="0"><h3>Chicken karahi</h3><span class="price num">Rs 2,200</span><p class="meta">Hot</p></li>
+        <li data-cat="karahi" data-heat="1" data-veg="0"><h3>Namkeen karahi</h3><span class="price num">Rs 3,400</span><p class="meta">Medium</p></li>
+        <li data-cat="karahi" data-heat="2" data-veg="0"><h3>Mutton karahi</h3><span class="price num">Rs 3,600</span><p class="meta">Hot</p></li>
+        <li data-cat="karahi" data-heat="3" data-veg="0"><h3>Green chilli karahi</h3><span class="price num">Rs 2,400</span><p class="meta">Fire</p></li>
+        <li data-cat="karahi" data-heat="2" data-veg="1"><h3>Paneer karahi</h3><span class="price num">Rs 1,600</span><p class="meta">Hot, veg</p></li>
+        <li data-cat="bbq" data-heat="2" data-veg="0"><h3>Seekh kebab</h3><span class="price num">Rs 1,100</span><p class="meta">Hot</p></li>
+        <li data-cat="bbq" data-heat="1" data-veg="0"><h3>Chicken boti</h3><span class="price num">Rs 1,200</span><p class="meta">Medium</p></li>
+        <li data-cat="bbq" data-heat="3" data-veg="0"><h3>Bihari boti</h3><span class="price num">Rs 1,500</span><p class="meta">Fire</p></li>
+        <li data-cat="bbq" data-heat="0" data-veg="0"><h3>Malai boti</h3><span class="price num">Rs 1,300</span><p class="meta">Mild</p></li>
+        <li data-cat="bbq" data-heat="1" data-veg="1"><h3>Mushroom skewers</h3><span class="price num">Rs 900</span><p class="meta">Medium, veg</p></li>
+        <li data-cat="breads" data-heat="0" data-veg="1"><h3>Tandoori naan</h3><span class="price num">Rs 80</span><p class="meta">Mild, veg</p></li>
+        <li data-cat="breads" data-heat="0" data-veg="1"><h3>Garlic naan</h3><span class="price num">Rs 120</span><p class="meta">Mild, veg</p></li>
+        <li data-cat="breads" data-heat="0" data-veg="1"><h3>Lacha paratha</h3><span class="price num">Rs 150</span><p class="meta">Mild, veg</p></li>
+        <li data-cat="sides" data-heat="1" data-veg="1"><h3>Dal fry</h3><span class="price num">Rs 650</span><p class="meta">Medium, veg</p></li>
+        <li data-cat="sides" data-heat="0" data-veg="1"><h3>Raita</h3><span class="price num">Rs 250</span><p class="meta">Mild, veg</p></li>
+        <li data-cat="sides" data-heat="0" data-veg="1"><h3>Kachumber salad</h3><span class="price num">Rs 300</span><p class="meta">Mild, veg</p></li>
+        <li data-cat="sweets" data-heat="0" data-veg="1"><h3>Doodh patti chai</h3><span class="price num">Rs 200</span><p class="meta">Mild, veg</p></li>
+        <li data-cat="sweets" data-heat="0" data-veg="1"><h3>Gajar halwa</h3><span class="price num">Rs 450</span><p class="meta">Mild, veg</p></li>
+      </ul>
+      <p class="empty" id="empty" hidden>Nothing that mild and that green. Turn the heat up or drop a filter.</p>
+    </div>
+  </section>
+
+  <!-- SWAP: the dining room. Replace with the restaurant's own photo, wide 21:9, 2400px or more. -->
+  <figure class="photo room" data-slot="room" data-alt="The dining room at dinner, wide, tables and lights">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Restaurant_in_Place_D%27Youville%2C_Quebec_City.jpg/1280px-Restaurant_in_Place_D%27Youville%2C_Quebec_City.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Restaurant_in_Place_D%27Youville%2C_Quebec_City.jpg/960px-Restaurant_in_Place_D%27Youville%2C_Quebec_City.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Restaurant_in_Place_D%27Youville%2C_Quebec_City.jpg/1280px-Restaurant_in_Place_D%27Youville%2C_Quebec_City.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Restaurant_in_Place_D%27Youville%2C_Quebec_City.jpg/1920px-Restaurant_in_Place_D%27Youville%2C_Quebec_City.jpg 1920w" sizes="100vw" width="7438" height="5040" alt="A restaurant dining room with hanging lanterns and a bar" loading="lazy" style="object-position: 50% 45%">
+  </figure>
+
+  <section class="band band--b reserve" id="reserve" aria-labelledby="res-h">
+    <div class="container reserve__grid">
+      <div>
+        <h2 id="res-h">Grab a table.</h2>
+        <p class="lead">Tell us when and how many. We hold it for 15 minutes.</p>
+      </div>
+      <div class="well" id="well">
+        <form id="res-form" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="r-date">Date</label>
+              <input type="date" id="r-date" name="date" required aria-describedby="e-date">
+              <span class="err" id="e-date"></span>
+            </div>
+            <div class="field">
+              <label for="r-party">Party size</label>
+              <select id="r-party" name="party" aria-describedby="e-party"></select>
+              <span class="err" id="e-party"></span>
+            </div>
+          </div>
+          <fieldset class="field" aria-describedby="e-time">
+            <legend>Time</legend>
+            <div class="seg seg--time" id="slots"></div>
+            <span class="err" id="e-time"></span>
+          </fieldset>
+          <div class="row2">
+            <div class="field">
+              <label for="r-name">Name</label>
+              <input type="text" id="r-name" name="name" autocomplete="name" required aria-describedby="e-name">
+              <span class="err" id="e-name"></span>
+            </div>
+            <div class="field">
+              <label for="r-phone">Mobile</label>
+              <input type="tel" id="r-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="0300 1234567" required aria-describedby="e-phone">
+              <span class="err" id="e-phone"></span>
+            </div>
+          </div>
+          <button class="btn btn--primary" type="submit">Book my table</button>
+        </form>
+        <div class="done" id="done" hidden tabindex="-1" role="status">
+          <h3>You’re in.</h3>
+          <dl id="done-dl"></dl>
+          <p>Demo only. Nothing was sent.</p>
+          <button class="btn" type="button" id="again">Change booking</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kitchen" aria-labelledby="k-h">
+    <div class="container kitchen__grid">
+      <div>
+        <h2 id="k-h">Naan stays hot. So do we.</h2>
+        <p class="lead">Dough rolled by hand, slapped on the wall, on your table in minutes.</p>
+        <a class="btn btn--primary" href="#reserve">Reserve a table</a>
+      </div>
+      <!-- SWAP: replace with the restaurant's own kitchen photo, e.g. the tandoor or the karahi station, 4:3, 1600px or more. -->
+      <figure class="photo photo--kitchen" data-slot="kitchen" data-alt="Hands at work in the kitchen: naan at the tandoor or a karahi on the flame, 4:3">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kneading_Chapati_Dough_04.jpg/1280px-Kneading_Chapati_Dough_04.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kneading_Chapati_Dough_04.jpg/960px-Kneading_Chapati_Dough_04.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kneading_Chapati_Dough_04.jpg/1280px-Kneading_Chapati_Dough_04.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kneading_Chapati_Dough_04.jpg/1920px-Kneading_Chapati_Dough_04.jpg 1920w" sizes="(min-width: 60rem) 40vw, 100vw" width="5772" height="4341" alt="Hands rolling flatbread dough with a wooden pin" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="v-h">
+    <div class="container">
+      <div class="section-head"><h2 id="v-h">Come find us.</h2></div>
+      <div class="visit__grid">
+        <table class="hours" id="hours">
+          <caption class="visually-hidden">Opening hours</caption>
+          <tbody>
+            <tr data-day="1"><th scope="row">Mon</th><td>12:00 pm to 12:00 am</td></tr>
+            <tr data-day="2"><th scope="row">Tue</th><td>12:00 pm to 12:00 am</td></tr>
+            <tr data-day="3"><th scope="row">Wed</th><td>12:00 pm to 12:00 am</td></tr>
+            <tr data-day="4"><th scope="row">Thu</th><td>12:00 pm to 12:00 am</td></tr>
+            <tr data-day="5"><th scope="row">Fri</th><td>12:00 pm to 1:00 am</td></tr>
+            <tr data-day="6"><th scope="row">Sat</th><td>12:00 pm to 1:00 am</td></tr>
+            <tr data-day="0"><th scope="row">Sun</th><td>12:00 pm to 1:00 am</td></tr>
+          </tbody>
+        </table>
+        <address class="where">
+          <p><strong>Sample address</strong>Plot 00, Demo Street, DHA Phase 6, Karachi</p>
+          <p><strong>Sample phone</strong><a href="tel:+920000000000">+92 00 0000 0000</a></p>
+          <p><a class="btn btn--primary" href="#reserve">Reserve a table</a></p>
+        </address>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__grid">
+    <div><a class="wordmark" href="#top">Angeethi</a></div>
+    <div>
+      <p>Demo website concept</p>
+      <p>Name, menu, prices, hours, address and phone are sample content.</p>
+      <p data-credits>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Dried_chillies_2.jpg">Richard Mortel</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Kneading_Chapati_Dough_04.jpg">Ssemmanda will</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Restaurant_in_Place_D%27Youville,_Quebec_City.jpg">Wilfredor</a> (CC0), Wikimedia Commons. Replace with the restaurant’s own.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <span class="bar__status" data-open-status>Open daily from 12:00 pm.</span>
+  <a class="btn btn--primary" href="#reserve">Reserve a table</a>
+</div>
+
+<script src="script.js"></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

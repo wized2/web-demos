@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marlow &amp; Pike Barbers</title>
+<meta name="description" content="Marlow &amp; Pike is a three-chair barbershop. Pick a service, a barber and a time, and your chair is held.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M9 24V8h5.2c3.4 0 5.4 1.5 5.4 4.2 0 2.8-2 4.4-5.4 4.4H12.6V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="#top" aria-label="Marlow and Pike Barbers, home">Marlow &amp; Pike</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#hours">Hours</a>
+      <a class="btn btn--primary" href="#book">Book a cut</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1>A proper cut, on time.</h1>
+      <p class="lead">Three chairs, no waiting. Pick a slot and we start on time.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#book">Book a cut</a>
+        <a class="btn" href="#services">See prices</a>
+      </div>
+    </div>
+    <!-- Signature: the next free chair, computed from the clock and the same slot rules the picker uses. -->
+    <aside class="well next" aria-live="polite">
+      <p class="next__label"><span class="tag tag--in">Open</span> Next free chair</p>
+      <p class="next__time figure" id="nextTime">Checking</p>
+      <p class="next__who" id="nextWho">&nbsp;</p>
+      <button class="btn btn--primary" type="button" id="nextBook">Take this slot</button>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <h2>Services and prices</h2>
+    <label class="filter">
+      <span class="visually-hidden">Filter services</span>
+      <input type="search" id="svcFilter" placeholder="Filter, for example beard" autocomplete="off">
+    </label>
+    <ul class="ruled" id="svcList"><li class="svc"><p class="svc__note">Services load with JavaScript. Call 0300 000 0000 to book.</p></li></ul>
+    <p class="muted" id="svcEmpty" hidden>No service matches that. Clear the filter to see all of them.</p>
+  </div>
+</section>
+
+<section class="section section--band" id="book">
+  <div class="container">
+    <h2>Book your chair</h2>
+    <div class="book">
+      <div class="steps" id="steps">
+        <fieldset class="step">
+          <legend>1. Service</legend>
+          <div class="choices" id="chooseSvc" role="radiogroup" aria-label="Service"></div>
+        </fieldset>
+        <fieldset class="step">
+          <legend>2. Barber</legend>
+          <div class="choices" id="chooseBarber" role="radiogroup" aria-label="Barber"></div>
+        </fieldset>
+        <fieldset class="step">
+          <legend>3. Day and time</legend>
+          <div class="choices choices--days" id="chooseDay" role="radiogroup" aria-label="Day"></div>
+          <div class="slots" id="slots" role="radiogroup" aria-label="Time"></div>
+        </fieldset>
+      </div>
+      <aside class="well summary" aria-live="polite">
+        <h3>Your booking</h3>
+        <dl id="sumList"></dl>
+        <form id="confirmForm" novalidate>
+          <label for="nm">Name</label>
+          <input id="nm" name="name" autocomplete="name" required>
+          <p class="err" id="nmErr" hidden>Enter your name so the barber can greet you.</p>
+          <button class="btn btn--primary" type="submit" id="confirmBtn" disabled>Hold this chair</button>
+        </form>
+        <p class="done" id="done" hidden></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="hours">
+  <div class="container hours">
+    <div>
+      <h2>Opening days</h2>
+      <p class="lead">Closed Mondays. Last chair is 30 minutes before closing.</p>
+    </div>
+    <ul class="ruled" id="hoursList"></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__row">
+    <p class="wordmark">Marlow &amp; Pike</p>
+    <address>14 Canal Row, Unit 3<br>0300 000 0000</address>
+    <p>Demo website concept</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

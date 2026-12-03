@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Supply, audio and gadgets</title>
+<meta name="description" content="Loop Supply is a demo shop for headphones, speakers and desk gadgets. Demo website concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+<header class="bar"><div class="container">
+<a class="brand" href="#top">Loop<span>.</span>Supply</a>
+<nav aria-label="Main"><a href="#shop">Shop</a><a href="#inuse">In use</a><a href="#delivery">Delivery and care</a></nav>
+<button class="btn btn-sm cart-btn" type="button" id="open-cart" aria-haspopup="dialog">Cart <span class="cart-count" id="cart-count" aria-live="polite">0</span></button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="container">
+<div class="hero-copy">
+<div>
+<h1>Good sound, small gadgets.</h1>
+<p class="lead">Headphones, speakers and desk gear, packed and sent in a day.</p>
+<div class="hero-actions"><a class="btn" href="#shop">Shop the range</a><a class="btn btn-quiet" href="#delivery">How delivery works</a></div>
+</div>
+<ul class="hero-index" aria-label="Shop by category">
+<li><a href="#shop" data-jump="audio">Audio <small>4 items</small></a></li>
+<li><a href="#shop" data-jump="power">Power <small>2 items</small></a></li>
+<li><a href="#shop" data-jump="desk">Desk <small>3 items</small></a></li>
+</ul>
+</div>
+<!-- IMAGE SLOT: swap this photo for the client's own. Set the img src, or call hallmarkSlots({hero: "your.jpg"}) -->
+<div class="hero-photo" data-slot="hero" data-alt="Headphones on a stand" data-tone="1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Panasonic%2C_IFA_2018%2C_Berlin_%28P1070144%29.jpg/960px-Panasonic%2C_IFA_2018%2C_Berlin_%28P1070144%29.jpg" alt="black over-ear headphones hanging on a metal stand" fetchpriority="high"><span class="slot-name">Your hero photo</span></div>
+</div></div>
+
+<section id="shop" aria-labelledby="shop-h"><div class="container">
+<div class="sec-head"><h2 id="shop-h">The range</h2>
+<p class="count" id="count" aria-live="polite">Showing 9 products</p></div>
+<div class="tools" style="margin-bottom:var(--space-xl)">
+<div class="tools" role="group" aria-label="Filter by category">
+<button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+<button class="chip" type="button" data-filter="audio" aria-pressed="false">Audio</button>
+<button class="chip" type="button" data-filter="power" aria-pressed="false">Power</button>
+<button class="chip" type="button" data-filter="desk" aria-pressed="false">Desk</button>
+</div>
+<label class="sort">Sort by <select id="sort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name</option></select></label>
+</div>
+<!-- Product tiles: each [data-slot] takes one photo. Put the client's product photo in as an img, or leave it to show the product name. -->
+<ul class="grid" id="grid">
+<li class="card" data-id="halo" data-cat="audio" data-price="129" data-name="Halo over-ear headphones" data-order="0" data-desc="Closed-back, 40 hour battery, folds flat into its pouch." data-specs="Closed-back, 40mm drivers|Bluetooth 5.3 and wired|USB-C charging">
+<button class="card-main" type="button" data-quick aria-label="Quick view, Halo over-ear headphones"><div class="slot" data-slot="halo" data-tone="1" data-alt="Halo over-ear headphones"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Panasonic%2C_IFA_2018%2C_Berlin_%28P1070144%29.jpg/960px-Panasonic%2C_IFA_2018%2C_Berlin_%28P1070144%29.jpg" alt="black over-ear headphones hanging on a metal stand" loading="lazy"><span class="slot-name">Halo</span></div>
+<h3>Halo over-ear headphones</h3><span class="cat">Audio</span></button>
+<div class="card-foot"><span class="price num">$129</span><button class="btn btn-sm" type="button" data-add>Add to cart</button></div></li>
+<li class="card" data-id="pip" data-cat="audio" data-price="59" data-name="Pip earbuds" data-order="1" data-desc="Small enough to forget, with a pocket case that charges them twice over." data-specs="In-ear, three tip sizes|Splash resistant|Charging case included">
+<button class="card-main" type="button" data-quick aria-label="Quick view, Pip earbuds"><div class="slot" data-slot="pip" data-tone="2" data-alt="Pip earbuds"><span class="slot-name">Pip</span></div>
+<h3>Pip earbuds</h3><span class="cat">Audio</span></button>
+<div class="card-foot"><span class="price num">$59</span><button class="btn btn-sm" type="button" data-add>Add to cart</button></div></li>
+<li class="card" data-id="brick" data-cat="audio" data-price="79" data-name="Brick bluetooth speaker" data-order="2" data-desc="A flat, stackable speaker that fills a kitchen or a shelf." data-specs="Stereo pair mode|Bluetooth 5.3|Aux in">
+<button class="card-main" type="button" data-quick aria-label="Quick view, Brick bluetooth speaker"><div class="slot" data-slot="brick" data-tone="3" data-alt="Brick bluetooth speaker"><span class="slot-name">Brick</span></div>
+<h3>Brick bluetooth speaker</h3><span class="cat">Audio</span></button>
+<div class="card-foot"><span class="price num">$79</span><button class="btn btn-sm" type="button" data-add>Add to cart</button></div></li>
+<li class="card" data-id="tin" data-cat="audio" data-price="39" data-name="Tin mini speaker" data-order="3" data-desc="Palm-sized, clips to a bag, loud enough for a picnic." data-specs="Carabiner loop|Splash resistant|USB-C charging">
+<button class="card-main" type="button" data-quick aria-label="Quick view, Tin mini speaker"><div class="slot" data-slot="tin" data-tone="1" data-alt="Tin mini speaker"><span class="slot-name">Tin</span></div>
+<h3>Tin mini speaker</h3><span class="cat">Audio</span></button>
+<div class="card-foot"><span class="price num">$39</span><button class="btn btn-sm" type="button" data-add>Add to cart</button></div></li>
+<li class="card" data-id="bit" data-cat="desk" data-price="34" data-name="Bit precision driver kit" data-order="4" data-desc="A slim electric driver and a case of bits for laptops, controllers and glasses." data-specs="Rechargeable driver|24 bits in a case|Magnetic tray">
+<button class="card-main" type="button" data-quick aria-label="Quick view, Bit precision driver kit"><div class="slot" data-slot="bit" data-tone="2" data-alt="Bit precision driver kit"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/2023_Wkr%C4%99tak_elektryczny_Xiaomi.jpg/960px-2023_Wkr%C4%99tak_elektryczny_Xiaomi.jpg" alt="a slim electric precision screwdriver and bit case" loading="lazy"><span class="slot-name">Bit</span></div>
+<h3>Bit precision driver kit</h3><span class="cat">Desk</span></button>
+<div class="card-foot"><span class="price num">$34</span><button class="btn btn-sm" type="button" data-add>Add to cart</button></div></li>
+<li class="card" data-id="dock" data-cat="power" data-price="49" data-name="Dock 3-in-1 charger" data-order="5" data-desc="Phone, earbuds and watch on one tidy base." data-specs="Wireless pad and stand|USB-C in|Cable included">
+<button class="card-main" type="button" data-quick aria-label="Quick view, Dock 3-in-1 charger"><div class="slot" data-slot="dock" data-tone="3" data-alt="Dock 3-in-1 charger"><span class="slot-name">Dock</span></div>
+<h3>Dock 3-in-1 charger</h3><span class="cat">Power</span></button>
+<div class="card-foot"><span class="price num">$49</span><button class="btn btn-sm" type="button" data-add>Add to cart</button></div></li>
+<li class="card" data-id="braid" data-cat="power" data-price="15" data-name="Braid USB-C cable, 2 m" data-order="6" data-desc="Woven, tangle-resistant and rated for fast charging." data-specs="2 metres|Fast-charge rated|Velcro tie">
+<button class="card-main" type="button" data-quick aria-label="Quick view, Braid USB-C cable, 2 m"><div class="slot" data-slot="braid" data-tone="1" data-alt="Braid USB-C cable, 2 m"><span class="slot-name">Braid</span></div>
+<h3>Braid USB-C cable, 2 m</h3><span class="cat">Power</span></button>
+<div class="card-foot"><span class="price num">$15</span><button class="btn btn-sm" type="button" data-add>Add to cart</button></div></li>
+<li class="card" data-id="perch" data-cat="desk" data-price="42" data-name="Perch laptop stand" data-order="7" data-desc="Lifts the screen to eye level and folds flat for the bag." data-specs="Folding aluminium|Six height steps|Non-slip pads">
+<button class="card-main" type="button" data-quick aria-label="Quick view, Perch laptop stand"><div class="slot" data-slot="perch" data-tone="2" data-alt="Perch laptop stand"><span class="slot-name">Perch</span></div>
+<h3>Perch laptop stand</h3><span class="cat">Desk</span></button>
+<div class="card-foot"><span class="price num">$42</span><button class="btn btn-sm" type="button" data-add>Add to cart</button></div></li>
+<li class="card" data-id="tap" data-cat="desk" data-price="99" data-name="Tap mechanical keyboard" data-order="8" data-desc="Compact 75 percent layout with quiet switches and a USB-C cable." data-specs="Hot-swap switches|Wired or Bluetooth|Keycap puller included">
+<button class="card-main" type="button" data-quick aria-label="Quick view, Tap mechanical keyboard"><div class="slot" data-slot="tap" data-tone="3" data-alt="Tap mechanical keyboard"><span class="slot-name">Tap</span></div>
+<h3>Tap mechanical keyboard</h3><span class="cat">Desk</span></button>
+<div class="card-foot"><span class="price num">$99</span><button class="btn btn-sm" type="button" data-add>Add to cart</button></div></li>
+</ul>
+</div></section>
+
+<section id="inuse" class="inuse" aria-labelledby="inuse-h"><div class="container">
+<!-- IMAGE SLOT: lifestyle photo, 4:3 landscape. Replace with the client's own. -->
+<div class="inuse-photo" data-slot="inuse" data-alt="Someone listening to music while walking" data-tone="2"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Girl_listening_to_music_with_a_smartphone.jpg/1280px-Girl_listening_to_music_with_a_smartphone.jpg" alt="A woman with earphones walking past an ochre wall while looking at her phone" loading="lazy"><span class="slot-name">Your lifestyle photo</span></div>
+<div><h2 id="inuse-h">Made for the walk to work.</h2>
+<p class="lead">Light things that live in a bag and still sound good at the end of the day.</p></div>
+</div></section>
+
+<section id="delivery" class="facts" aria-labelledby="del-h"><div class="container">
+<h2 id="del-h" style="margin-bottom:var(--space-xl)">Delivery and care</h2>
+<dl>
+<div><dt>Sent in a day</dt><dd>Orders placed before 2pm leave the same day.</dd></div>
+<div><dt>Free over $50</dt><dd>Smaller orders ship for a flat $4.</dd></div>
+<div><dt>30 days to decide</dt><dd>Send it back unused and we refund it.</dd></div>
+</dl>
+</div></section>
+</main>
+
+<footer><div class="container">
+<div class="letter">
+<div><p>A sample shop: nothing here is charged or shipped.</p></div>
+<ul aria-label="Footer"><li><a href="#shop">Shop</a></li><li><a href="#inuse">In use</a></li><li><a href="#delivery">Delivery and care</a></li></ul>
+</div>
+<div class="fine">
+<span>Demo website concept</span>
+<span>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Panasonic,_IFA_2018,_Berlin_(P1070144).jpg">Matti Blume</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2023_Wkr%C4%99tak_elektryczny_Xiaomi.jpg">Jacek Halicki</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Girl_listening_to_music_with_a_smartphone.jpg">Jerónimo Roure</a> (CC BY-SA 4.0), via Wikimedia Commons. Stand-ins for the client&rsquo;s own photos.</span>
+</div>
+</div></footer>
+
+<dialog class="quick" id="quick" aria-labelledby="q-name">
+<button class="x" type="button" data-close aria-label="Close quick view">&times;</button>
+<div class="quick-body">
+<div class="slot" id="q-slot" data-tone="1"></div>
+<div class="quick-info">
+<span class="cat" id="q-cat"></span>
+<h2 id="q-name"></h2>
+<p id="q-desc"></p>
+<ul class="specs" id="q-specs"></ul>
+<div class="card-foot" style="margin-top:auto"><span class="price num" id="q-price"></span><button class="btn" type="button" id="q-add">Add to cart</button></div>
+</div></div>
+</dialog>
+
+<dialog class="drawer" id="drawer" aria-labelledby="cart-h">
+<div class="drawer-head"><h2 id="cart-h">Your cart</h2><button class="x" type="button" data-close aria-label="Close cart">&times;</button></div>
+<div id="cart-view" style="display:contents">
+<ul class="lines" id="lines"></ul>
+<div class="drawer-foot">
+<div class="subtotal"><span>Subtotal</span><strong id="subtotal">$0</strong></div>
+<small>Sample prices. Delivery is worked out at checkout.</small>
+<button class="btn" type="button" id="checkout" disabled>Check out</button>
+</div></div>
+<div class="done" id="done" hidden>
+<div class="tick" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h3>Order placed</h3>
+<p id="done-text"></p>
+<p>This is a demo, so nothing was charged or sent.</p>
+<button class="btn btn-quiet" type="button" id="keep">Keep browsing</button>
+</div>
+</dialog>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KEY = "loop-supply-cart";
+  var cards = $$("#grid .card");
+  var P = {};
+  cards.forEach(function (c) { P[c.dataset.id] = { id: c.dataset.id, name: c.dataset.name, price: +c.dataset.price, cat: c.dataset.cat, desc: c.dataset.desc, specs: c.dataset.specs.split("|"), el: c }; });
+
+  var cart = {};
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); Object.keys(o).forEach(function (k) { if (P[k] && o[k] > 0) cart[k] = Math.min(99, o[k] | 0); }); } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+  var money = function (n) { return "$" + n.toFixed(n % 1 ? 2 : 0); };
+
+  /* filter and sort */
+  var filter = "all", grid = $("#grid");
+  function applyView() {
+    var sort = $("#sort").value, n = 0;
+    var list = cards.slice().sort(function (a, b) {
+      if (sort === "low") return a.dataset.price - b.dataset.price;
+      if (sort === "high") return b.dataset.price - a.dataset.price;
+      if (sort === "name") return a.dataset.name.localeCompare(b.dataset.name);
+      return a.dataset.order - b.dataset.order;
+    });
+    list.forEach(function (c) { var show = filter === "all" || c.dataset.cat === filter; c.hidden = !show; if (show) n++; grid.appendChild(c); });
+    $$("[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === filter)); });
+    $("#count").textContent = "Showing " + n + " product" + (n === 1 ? "" : "s");
+  }
+  $$("[data-filter]").forEach(function (b) { b.addEventListener("click", function () { filter = b.dataset.filter; applyView(); }); });
+  $("#sort").addEventListener("change", applyView);
+  $$("[data-jump]").forEach(function (a) { a.addEventListener("click", function () { filter = a.dataset.jump; applyView(); }); });
+
+  /* cart */
+  var drawer = $("#drawer"), quick = $("#quick");
+  function open(d) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+  function close(d) { if (d.close) d.close(); else d.removeAttribute("open"); }
+  function render() {
+    var ids = Object.keys(cart), total = 0, count = 0, ul = $("#lines");
+    ul.innerHTML = "";
+    if (!ids.length) { var li = document.createElement("li"); li.className = "empty"; li.textContent = "Nothing here yet. Add something from the range."; ul.appendChild(li); }
+    ids.forEach(function (id) {
+      var p = P[id], q = cart[id]; total += p.price * q; count += q;
+      var li = document.createElement("li"); li.className = "line";
+      li.innerHTML = '<b></b><span class="lp num"></span><div class="qty" role="group"><button type="button" data-dec aria-label="Fewer">&minus;</button><output></output><button type="button" data-inc aria-label="More">+</button></div><button class="chip" type="button" data-rm style="min-height:44px;justify-self:end">Remove</button>';
+      $("b", li).textContent = p.name; $(".lp", li).textContent = money(p.price * q);
+      $("output", li).textContent = q; $(".qty", li).setAttribute("aria-label", "Quantity of " + p.name);
+      $("[data-dec]", li).addEventListener("click", function () { change(id, -1); });
+      $("[data-inc]", li).addEventListener("click", function () { change(id, 1); });
+      $("[data-rm]", li).addEventListener("click", function () { delete cart[id]; commit(); });
+      ul.appendChild(li);
+    });
+    $("#subtotal").textContent = money(total);
+    $("#cart-count").textContent = count;
+    $("#checkout").disabled = !ids.length;
+  }
+  function commit() { save(); render(); }
+  function change(id, d) { var q = (cart[id] || 0) + d; if (q <= 0) delete cart[id]; else cart[id] = Math.min(99, q); commit(); }
+  function add(id) { change(id, 1); showCart(); }
+  function showCart() { $("#done").hidden = true; $("#cart-view").style.display = "contents"; if (!drawer.open) open(drawer); }
+  $("#open-cart").addEventListener("click", showCart);
+  cards.forEach(function (c) {
+    $("[data-add]", c).addEventListener("click", function () { add(c.dataset.id); });
+    $("[data-quick]", c).addEventListener("click", function () { openQuick(c.dataset.id); });
+  });
+
+  /* quick view */
+  var qid = null;
+  function openQuick(id) {
+    var p = P[id]; qid = id;
+    var s = $("#q-slot"); s.innerHTML = $(".slot", p.el).innerHTML; s.dataset.tone = $(".slot", p.el).dataset.tone;
+    s.setAttribute("data-slot", "q-" + id);
+    $("#q-cat").textContent = p.cat.charAt(0).toUpperCase() + p.cat.slice(1);
+    $("#q-name").textContent = p.name; $("#q-desc").textContent = p.desc; $("#q-price").textContent = money(p.price);
+    var ul = $("#q-specs"); ul.innerHTML = ""; p.specs.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    open(quick);
+  }
+  $("#q-add").addEventListener("click", function () { close(quick); add(qid); });
+
+  /* closing */
+  $$("[data-close]").forEach(function (b) { b.addEventListener("click", function () { close(b.closest("dialog")); }); });
+  [drawer, quick].forEach(function (d) { d.addEventListener("click", function (e) { if (e.target === d) close(d); }); });
+
+  /* checkout confirmation */
+  $("#checkout").addEventListener("click", function () {
+    var n = 0; Object.keys(cart).forEach(function (k) { n += cart[k]; });
+    var total = $("#subtotal").textContent;
+    $("#done-text").textContent = n + " item" + (n === 1 ? "" : "s") + ", " + total + ". Sample order LS-" + (1000 + Math.floor(Math.random() * 9000)) + ".";
+    cart = {}; commit();
+    $("#cart-view").style.display = "none"; $("#done").hidden = false;
+  });
+  $("#keep").addEventListener("click", function () { close(drawer); });
+
+  applyView(); render();
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
