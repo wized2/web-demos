@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Levain Bakery</title>
+<meta name="description" content="Maison Levain is a neighbourhood bakery: sourdough, laminated pastry and cakes baked before the city wakes. Build a pre-order and pick a time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23a3173f'/%3E%3Cpath d='M6 20c0-6 5-10 10-10s10 4 10 10c0 2-2 3-4 3H10c-2 0-4-1-4-3z' fill='%23f6d98a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__row">
+    <a class="brand" href="#top"><i data-lucide="wheat" aria-hidden="true"></i>Maison Levain</a>
+    <nav aria-label="Main">
+      <a href="#counter">The counter</a>
+      <a href="#process">How we bake</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="bag" href="#order" aria-label="Your order"><i data-lucide="shopping-bag" aria-hidden="true"></i><span id="bagCount">0</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1>Baked before the city wakes.</h1>
+      <p class="lead">Sourdough, pastry and cakes from a wood-fired oven.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#counter"><i data-lucide="croissant" aria-hidden="true"></i>Build your order</a>
+        <a class="btn btn--ghost" href="#visit"><i data-lucide="map-pin" aria-hidden="true"></i>Find the shop</a>
+      </div>
+    </div>
+    <div class="hero__art">
+      <!-- Swap the artwork: put <img src="..." alt="..."> inside the figure and it replaces the drawing. -->
+      <figure class="arch" data-slot="hero" data-alt="A tray of fresh croissants and sourdough loaves">
+        <div class="arch__art" id="heroArt" aria-hidden="true"></div>
+      </figure>
+      <p class="chip chip--a"><i data-lucide="clock-3" aria-hidden="true"></i>First tray out at 6:40</p>
+      <p class="chip chip--b"><i data-lucide="flame" aria-hidden="true"></i>Wood-fired daily</p>
+    </div>
+  </div>
+</section>
+
+<section class="perks" aria-label="What we do">
+  <div class="container perks__row">
+    <p><i data-lucide="wheat" aria-hidden="true"></i><span><b>Stoneground flour</b>Milled two hours away</span></p>
+    <p><i data-lucide="milk" aria-hidden="true"></i><span><b>Cultured butter</b>In every fold</span></p>
+    <p><i data-lucide="timer" aria-hidden="true"></i><span><b>Slow proofing</b>Eighteen hours, no shortcuts</span></p>
+    <p><i data-lucide="leaf" aria-hidden="true"></i><span><b>Nothing wasted</b>Day-old loaves become crumbs</span></p>
+  </div>
+</section>
+
+<section class="section" id="counter">
+  <div class="container">
+    <div class="head">
+      <h2>The counter</h2>
+      <div class="seg" id="cats" role="group" aria-label="Filter by type"></div>
+    </div>
+    <div class="shop">
+      <ul class="grid" id="grid" aria-live="polite"></ul>
+      <aside class="order" id="order" aria-labelledby="orderH">
+        <p class="ttl" id="orderH"><i data-lucide="shopping-basket" aria-hidden="true"></i><span>Your order</span></p>
+        <p class="empty" id="empty">Nothing yet. Add something warm from the counter.</p>
+        <ul class="lines" id="lines"></ul>
+        <form id="orderForm" novalidate>
+          <div class="field">
+            <label for="slot">Collect</label>
+            <select id="slot"></select>
+          </div>
+          <div class="field">
+            <label for="who">Name for the bag</label>
+            <input id="who" name="name" autocomplete="name">
+            <p class="err" id="whoE" role="alert"></p>
+          </div>
+          <dl class="total"><dt>Total</dt><dd id="total">Rs 0</dd></dl>
+          <button class="btn btn--primary btn--wide" type="submit" id="placeBtn" disabled><i data-lucide="check" aria-hidden="true"></i>Reserve my order</button>
+          <p class="done" id="done" hidden tabindex="-1"></p>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="container">
+    <h2>One loaf, three nights</h2>
+    <ol class="steps">
+      <li><i data-lucide="moon-star" aria-hidden="true"></i><h3>Mix at dusk</h3><p>Flour, water, salt and a starter that is older than the shop.</p></li>
+      <li><i data-lucide="hourglass" aria-hidden="true"></i><h3>Rest overnight</h3><p>Cold and slow, so the crumb opens and the flavour deepens.</p></li>
+      <li><i data-lucide="sunrise" aria-hidden="true"></i><h3>Bake at dawn</h3><p>Straight into the stone oven, out by morning, never reheated.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="container visit">
+    <div>
+      <h2>Come by early</h2>
+      <ul class="facts">
+        <li><i data-lucide="map-pin" aria-hidden="true"></i><span><b>Visit</b>14 Baker Row, beside the clock tower</span></li>
+        <li><i data-lucide="clock" aria-hidden="true"></i><span><b>Hours</b>Tue to Sun, 6:30 am to 4 pm. Closed Monday.</span></li>
+        <li><i data-lucide="phone" aria-hidden="true"></i><span><b>Call</b>0300 000 0000</span></li>
+      </ul>
+    </div>
+    <form class="well enquiry" id="cakeForm" novalidate>
+      <p class="ttl"><i data-lucide="cake-slice" aria-hidden="true"></i><span>Ask about a celebration cake</span></p>
+      <div class="two">
+        <div class="field"><label for="cn">Name</label><input id="cn" autocomplete="name"><p class="err" id="cnE"></p></div>
+        <div class="field"><label for="cd">Date needed</label><input id="cd" type="date"><p class="err" id="cdE"></p></div>
+      </div>
+      <div class="field"><label for="cs">Serves</label>
+        <select id="cs"><option>6 to 8 people</option><option>10 to 14 people</option><option>20 or more</option></select>
+      </div>
+      <button class="btn btn--primary" type="submit"><i data-lucide="send" aria-hidden="true"></i>Send enquiry</button>
+      <p class="done" id="cakeDone" hidden tabindex="-1"></p>
+      <p class="muted">Demo form: nothing is sent or stored.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot__row">
+    <p class="brand"><i data-lucide="wheat" aria-hidden="true"></i>Maison Levain</p>
+    <p><strong>Demo website concept.</strong> Name, prices, hours and address are placeholders. Icons by <a href="https://lucide.dev">Lucide</a>.</p>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };</script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
