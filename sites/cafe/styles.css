@@ -152,3 +152,10 @@
 .hero__photo .art { place-items: center end; padding-right: 8%; }
 .hero__photo .art svg { width: min(44%, 30rem); opacity: 0.6; }
 @media (max-width: 60rem) { .hero__photo .art { place-items: start center; padding: 16% 0 0; } .hero__photo .art svg { width: min(56%, 18rem); } }
+
+/* polish: depth and a slow float on the hero artwork */
+.art::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, color-mix(in oklab, var(--color-paper) 65%, transparent), transparent 62%); }
+.art svg { position: relative; filter: drop-shadow(0 18px 20px color-mix(in oklab, var(--color-ink) 20%, transparent)); }
+@keyframes art-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.hero .art svg { animation: art-float 7s var(--ease-in-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .hero .art svg { animation: none; } }
