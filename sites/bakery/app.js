@@ -13,6 +13,7 @@
         '<path d="M26 118C26 70 74 48 100 48C130 48 176 68 174 118C172 154 142 166 100 166C58 166 28 154 26 118Z" ' + V('crust') + '/>' +
         '<path d="M34 124C36 150 62 160 100 160C138 160 164 150 168 124" ' + K('crust-deep', 5) + ' opacity=".5"/>' +
         '<path d="M66 78L88 128M96 70L116 130M126 78L142 124" ' + K('cream', 9) + '/>' +
+        '<path d="M44 108C46 80 74 62 100 62" ' + K('cream', 5) + ' opacity=".35"/><path d="M36 132C42 154 66 162 100 162C134 162 158 154 164 132C150 150 126 156 100 156C74 156 50 150 36 132Z" ' + V('cocoa') + ' opacity=".18"/>' +
         '<circle cx="62" cy="96" r="2.5" ' + V('cream') + '/><circle cx="148" cy="100" r="2" ' + V('cream') + '/><circle cx="110" cy="146" r="2" ' + V('cream') + '/>';
     },
     baguette: function () {
@@ -24,13 +25,13 @@
         '<g transform="translate(-4 -6)">' + cuts + '</g></g>';
     },
     croissant: function () {
-      var out = '<ellipse cx="100" cy="170" rx="70" ry="7" ' + V('cocoa') + ' opacity=".15"/>';
-      var segs = [[198, 14, 28], [226, 19, 36], [270, 25, 44], [314, 19, 36], [342, 14, 28]];
-      segs.forEach(function (s, i) {
-        var a = s[0] * Math.PI / 180, x = 100 + Math.cos(a) * 64, y = 128 + Math.sin(a) * 52;
-        out += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + s[1] + '" ry="' + s[2] + '" transform="rotate(' + (s[0] + 90 + (i < 2 ? 0 : 0)) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" ' + V(i % 2 ? 'gold' : 'crust') + ' stroke="var(--color-crust-deep)" stroke-width="2.5"/>';
-      });
-      return out + '<path d="M84 72C96 66 108 66 120 72" ' + K('cream', 4) + ' opacity=".8"/>';
+      var E = function (cx, cy, rx, ry, rot, c) { return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + rot + ' ' + cx + ' ' + cy + ')" ' + V(c) + ' stroke="var(--color-crust-deep)" stroke-width="2.5"/>'; };
+      return '<ellipse cx="100" cy="168" rx="72" ry="7" ' + V('cocoa') + ' opacity=".15"/>' +
+        E(30, 132, 19, 32, 62, 'crust') + E(170, 132, 19, 32, -62, 'crust') +
+        E(56, 112, 27, 42, 34, 'gold') + E(144, 112, 27, 42, -34, 'gold') +
+        E(100, 98, 33, 50, 0, 'crust') +
+        '<path d="M82 62C92 54 108 54 118 62M76 92C90 84 110 84 124 92" ' + K('cream', 4) + ' opacity=".45"/>' +
+        '<ellipse cx="90" cy="74" rx="8" ry="16" ' + V('cream') + ' opacity=".28"/>';
     },
     pain: function () {
       return '<ellipse cx="100" cy="166" rx="66" ry="7" ' + V('cocoa') + ' opacity=".15"/>' +
@@ -73,17 +74,24 @@
         '<path d="M100 54c2-8 8-12 14-12" ' + K('pistachio-deep', 3) + '/>';
     }
   };
+  function steam(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')" class="steam"><path d="M0 0c-8-14 8-22 0-38" ' + K('cream', 5) + ' opacity=".7"/><path d="M22 6c-8-14 8-22 0-38" ' + K('cream', 5) + ' opacity=".5"/><path d="M-22 6c-8-14 8-22 0-38" ' + K('cream', 5) + ' opacity=".5"/></g>';
+  }
   function svg(kind, vb) { return '<svg viewBox="' + (vb || '0 0 200 200') + '" aria-hidden="true">' + ART[kind]() + '</svg>'; }
 
   /* hero: oven-window scene */
   var rays = '';
-  for (var r = 0; r < 12; r++) rays += '<path d="M200 330L' + (200 + Math.cos((r * 15 + 195) * Math.PI / 180) * 420).toFixed(0) + ' ' + (330 + Math.sin((r * 15 + 195) * Math.PI / 180) * 420).toFixed(0) + '" ' + K('gold', 14) + ' opacity=".35"/>';
+  for (var r = 0; r < 14; r++) rays += '<path d="M200 330L' + (200 + Math.cos((r * 13 + 200) * Math.PI / 180) * 460).toFixed(0) + ' ' + (330 + Math.sin((r * 13 + 200) * Math.PI / 180) * 460).toFixed(0) + '" ' + K('gold', 16) + ' opacity=".3"/>';
+  var specks = '';
+  [[60, 80], [330, 120], [90, 190], [310, 220], [150, 60], [260, 70], [40, 260], [352, 290]].forEach(function (p, i) { specks += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (2 + i % 3) + '" ' + V('cream') + ' opacity=".8"/>'; });
   $('heroArt').innerHTML = '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
-    '<circle cx="200" cy="250" r="88" ' + V('gold') + ' opacity=".7"/>' + rays +
-    '<rect x="0" y="372" width="400" height="128" ' + V('crust-deep') + '/><rect x="0" y="372" width="400" height="12" ' + V('cocoa') + ' opacity=".25"/>' +
-    '<g transform="translate(10 215) scale(1.1)">' + ART.loaf() + '</g>' +
-    '<g transform="translate(190 250) scale(1.05)">' + ART.croissant() + '</g>' +
-    '<g transform="translate(120 300) scale(.8)">' + ART.bun() + '</g></svg>';
+    '<defs><radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--color-cream)"/><stop offset=".55" style="stop-color:var(--color-gold)"/><stop offset="1" style="stop-color:var(--color-gold);stop-opacity:0"/></radialGradient>' +
+    '<linearGradient id="shelf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--color-crust-deep)"/><stop offset="1" style="stop-color:var(--color-cocoa)"/></linearGradient></defs>' +
+    '<circle cx="200" cy="250" r="150" fill="url(#sun)"/>' + rays + specks +
+    '<rect x="0" y="380" width="400" height="120" fill="url(#shelf)"/><rect x="0" y="380" width="400" height="6" ' + V('gold') + ' opacity=".5"/>' +
+    '<g transform="translate(4 236) scale(1.15)">' + ART.loaf() + '</g>' +
+    '<g transform="translate(196 262) scale(.95)">' + ART.croissant() + '</g>' +
+    '<g transform="translate(150 330) scale(.6)">' + ART.bun() + '</g>' + steam(110, 250, 1) + steam(290, 260, .8) + '</svg>';
 
   var PRODUCTS = [
     { id: 'loaf', name: 'Country sourdough', cat: 'Bread', price: 900, art: 'loaf', t: 0, out: '6:40', desc: 'Blistered crust, open crumb, a slow tang.' },
@@ -194,6 +202,25 @@
 
   /* a photo placed in the hero slot replaces the drawing */
   document.querySelectorAll('[data-slot] img').forEach(function (i) { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', function () { i.remove(); }, { once: true }); });
+
+  /* spotlight: the next bake out of the oven, from the local clock */
+  function nextOut() {
+    var now = new Date(), mins = now.getHours() * 60 + now.getMinutes(), best = null, tomorrow = false;
+    PRODUCTS.forEach(function (p) {
+      var t = p.out.split(':'), m = +t[0] * 60 + +t[1];
+      if (m > mins && (!best || m < best.m)) best = { p: p, m: m };
+    });
+    if (!best) { tomorrow = true; PRODUCTS.forEach(function (p) { var t = p.out.split(':'), m = +t[0] * 60 + +t[1]; if (!best || m < best.m) best = { p: p, m: m }; }); }
+    var diff = tomorrow ? best.m + 1440 - mins : best.m - mins;
+    return { p: best.p, label: diff >= 60 ? Math.floor(diff / 60) + ' h ' + (diff % 60) + ' min' : diff + ' min', tomorrow: tomorrow, at: best.p.out };
+  }
+  var nx = nextOut();
+  $('spArt').innerHTML = svg(nx.p.art);
+  $('spName').textContent = nx.p.name;
+  $('spDesc').textContent = nx.p.desc;
+  $('spTime').textContent = (nx.tomorrow ? 'Tomorrow at ' : 'Today at ') + nx.at + ' am, in about ' + nx.label;
+  $('spPrice').textContent = rs(nx.p.price);
+  $('spAdd').addEventListener('click', function () { cart[nx.p.id] = (cart[nx.p.id] || 0) + 1; drawCart(); $('order').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); });
 
   drawCats(); drawGrid(); drawCart(); icons();
 })();
