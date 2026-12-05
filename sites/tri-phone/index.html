@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tri-Phone</title>
+<meta name="description" content="Tri-Phone is a concept design by wized2: a pocket-size Android companion with a rear display, built-in stylus, desk-clock stand and PC remote mode. Design and idea protected. Licence required to use.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F29559'/%3E%3Cpath d='M16 7l8 14H8z' fill='%23FB5607' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff6ee;--panel:#fff;--ink:#17110c;--ink2:#4a3b30;--muted:#7a6656;--line:#ecd8c6;--body:#F29559;--soft:#F9B387;--hot:#FB5607;--hot-ink:#fff;--warn:#fff0b8;--warn-line:#c99a00;--warn-ink:#4a3600;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#150e09;--panel:#211710;--ink:#fbefe4;--ink2:#e0cdbd;--muted:#b09a88;--line:#3a291d;--warn:#3a2f06;--warn-line:#d9aa17;--warn-ink:#ffe9a3}}
+*{box-sizing:border-box}html,body{overflow-x:clip}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.warn{background:var(--warn);color:var(--warn-ink);border-bottom:2px solid var(--warn-line);font-size:.9375rem}
+.warn .wrap{display:flex;gap:12px;align-items:flex-start;padding-top:12px;padding-bottom:12px}
+.warn b{white-space:nowrap}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:1.125rem}
+.logo svg{width:28px;height:28px}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--ink2);font-weight:600;font-size:.9375rem;padding:8px 2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 56px}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1;letter-spacing:-.04em;margin:0 0 16px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--hot)}
+.lede{font-size:1.1875rem;color:var(--ink2);max-width:46ch;margin:0 0 24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 1rem var(--font);text-decoration:none;cursor:pointer}
+.btn.p{background:var(--hot);border-color:var(--hot);color:var(--hot-ink)}
+.btn:hover{filter:brightness(1.07)}
+.stage{display:grid;place-items:center}
+.stage svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 24px 30px rgb(80 30 0/.25))}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.sub{color:var(--ink2);max-width:60ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.125rem}.card p{margin:0;color:var(--ink2);font-size:.9688rem}
+.card .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--hot);color:#fff;font-weight:800;margin-bottom:10px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.seg button{min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ink);font:700 .9375rem var(--font);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.screen{background:#1b1109;color:#ffe9d8;border-radius:22px;padding:22px;min-height:260px;border:3px solid #000;display:grid;gap:12px;align-content:start}
+.screen .big{font-size:3.5rem;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.screen small{color:#d9b79c}
+.req{background:#2c1c10;border:1px solid #5a3a22;border-radius:14px;padding:12px 14px;font-size:.9375rem}
+.req code{color:#ffb083}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;min-height:44px;border-radius:10px;border:0;font:700 .9375rem var(--font);cursor:pointer}
+.ok{background:var(--hot);color:#fff}.no{background:#3a2a1d;color:#ffe9d8}
+.pad{height:120px;border-radius:14px;background:#2c1c10;border:1px dashed #7a5030;display:grid;place-items:center;color:#d9b79c;touch-action:none;user-select:none;font-size:.9375rem}
+.stylus{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.slot{position:relative;width:46px;height:210px;border-radius:12px;background:var(--body);border:3px solid #000;overflow:hidden;flex:none}
+.pen{position:absolute;left:7px;right:7px;bottom:8px;top:44px;background:var(--hot);clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.slot.out .pen{transform:translateY(-36px)}
+.spec{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.spec th,.spec td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9688rem;vertical-align:top}
+.spec th{width:34%;color:var(--muted);font-weight:700}.spec tr:last-child *{border-bottom:0}
+.licence{background:var(--panel);border:2px solid var(--warn-line);border-radius:16px;padding:24px}
+.licence h2{font-size:1.5rem}.licence ul{margin:0 0 18px;padding-left:20px;color:var(--ink2)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.hero,.demo{grid-template-columns:1fr}.hero{padding-top:20px}.stage{order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="warn" role="note"><div class="wrap"><b>Concept notice:</b><span>Tri-Phone is an original idea and design by <b>wized2</b>. It is a concept, not a product on sale. You need to buy a licence from the designer before you use, copy, build or sell it.</span></div></div>
+
+<div class="wrap">
+<nav aria-label="Main">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#F29559"/><path d="M16 7l8 14H8z" fill="#FB5607" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg>Tri-Phone</a>
+  <ul><li><a href="#try">Try it</a></li><li><a href="#features">Features</a></li><li><a href="#specs">Concept specs</a></li><li><a href="#licence">Licence</a></li></ul>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1>A pocket phone that becomes your <em>desk</em>.</h1>
+    <p class="lede">Small enough for any pocket. Android inside, a rear display for time and battery, a stylus that lives in the body, and a stand that turns it into a clock, alarm or PC remote.</p>
+    <div class="btns"><a class="btn p" href="#try">Try the demo</a><a class="btn" href="#licence">Licence the design</a></div>
+  </div>
+  <div class="stage">
+    <svg viewBox="0 0 1209 1482" role="img" aria-label="Back of the Tri-Phone: three cameras, a rear display showing 12:00 and battery, a large panel with a triangle logo, and a stylus beside it.">
+      <rect x="6" y="6" width="1080" height="1464.6" rx="46" fill="#F29559" stroke="#000" stroke-width="12"/>
+      <path d="M1124.84 21C1124.84 12.72 1131.56 6 1139.84 6H1193.59C1201.87 6 1208.59 12.72 1208.59 21V1409.42H1124.84Z" fill="#FB5607"/>
+      <polygon points="1124.84,1409.42 1166.7,1482 1208.59,1409.42" fill="#FB5607"/>
+      <rect x="71.55" y="529.78" width="948.91" height="879.64" rx="69" fill="#F9B387" stroke="#000" stroke-width="12"/>
+      <rect x="601.54" y="74.95" width="388.47" height="388.47" rx="69" fill="#FB5607" stroke="#000" stroke-width="12"/>
+      <text id="rearT" x="795.8" y="220" text-anchor="middle" font-family="Georgia,serif" font-size="92" fill="#000">12:00</text>
+      <rect x="688.62" y="295.74" width="190.31" height="98.52" rx="37" fill="#FB5607" stroke="#000" stroke-width="5"/>
+      <path d="M878.93 321.78H890.93C897.55 321.78 902.93 328.05 902.93 335.78V354.23C902.93 361.96 897.55 368.23 890.93 368.23H878.93Z" fill="#FB5607" stroke="#000" stroke-width="5"/>
+      <circle cx="205.71" cy="192.81" r="90.45" fill="#FB5607" stroke="#000" stroke-width="12"/>
+      <circle cx="205.71" cy="403.41" r="90.45" fill="#FB5607" stroke="#000" stroke-width="12"/>
+      <circle cx="410.15" cy="295.74" r="90.45" fill="#FB5607" stroke="#000" stroke-width="12"/>
+      <polygon points="463.31,960.94 546,817.71 628.69,960.94" fill="#FB5607" stroke="#000" stroke-width="5.5"/>
+      <text x="546" y="1010" text-anchor="middle" font-family="Georgia,serif" font-size="58" fill="#000">Tri-Phone</text>
+    </svg>
+  </div>
+</header>
+
+<section id="try">
+  <h2>Try the three modes</h2>
+  <p class="sub">A small simulation of what the screen could do. Nothing here connects to a real device or computer.</p>
+  <div class="demo">
+    <div>
+      <div class="seg" role="group" aria-label="Mode">
+        <button type="button" data-m="clock" aria-pressed="true">Desk clock</button>
+        <button type="button" data-m="claude" aria-pressed="false">Approvals</button>
+        <button type="button" data-m="pad" aria-pressed="false">Mousepad</button>
+      </div>
+      <div class="screen" id="screen" aria-live="polite"></div>
+    </div>
+    <div>
+      <h3 style="margin:0 0 10px">Stand and stylus</h3>
+      <div class="seg" role="group" aria-label="Stand direction">
+        <button type="button" data-s="front" aria-pressed="true">Front-facing</button>
+        <button type="button" data-s="back" aria-pressed="false">Back-facing</button>
+      </div>
+      <p id="standNote" class="sub" style="margin-bottom:20px">Front-facing: the big screen is a customisable clock, alarm or dashboard.</p>
+      <div class="stylus">
+        <div class="slot" id="slot" aria-hidden="true"><div class="pen"></div></div>
+        <div><button class="btn p" id="eject" type="button" aria-pressed="false">Press to eject stylus</button>
+        <p class="sub" style="margin:10px 0 0;font-size:.9rem">Tip goes in first. Press the flat end once to pop it out, press again to lock it in.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <h2>Built around one small body</h2>
+  <p class="sub">Three cameras, one triangle, and a few ideas that make a pocket device useful all day.</p>
+  <div class="grid">
+    <div class="card"><span class="n">1</span><h3>Rear display</h3><p>Time and battery at a glance without turning the phone over. Doubles as an always-on clock.</p></div>
+    <div class="card"><span class="n">2</span><h3>Built-in stylus</h3><p>A slim stylus sits in a slot, tip first. Press the end to pop it out.</p></div>
+    <div class="card"><span class="n">3</span><h3>Two-way stand</h3><p>Stands front-facing for a custom clock or alarm, or back-facing so the rear display keeps time.</p></div>
+    <div class="card"><span class="n">4</span><h3>PC companion</h3><p>Use it as a remote, a mousepad, a shortcut pad, or an approve/deny pad for Claude Code requests.</p></div>
+    <div class="card"><span class="n">5</span><h3>Three cameras</h3><p>A triangle cluster that echoes the logo. Different roles for each lens.</p></div>
+    <div class="card"><span class="n">6</span><h3>Android</h3><p>Runs Android, so the apps you know work, scaled for a small screen.</p></div>
+  </div>
+</section>
+
+<section id="specs">
+  <h2>Concept specs</h2>
+  <p class="sub">These describe the idea. Final numbers are not set.</p>
+  <table class="spec">
+    <tr><th>Status</th><td>Concept design, not in production</td></tr>
+    <tr><th>Size</th><td>Pocket size, smaller than a standard phone</td></tr>
+    <tr><th>Software</th><td>Android</td></tr>
+    <tr><th>Rear display</th><td>Small square panel: time, battery, alarm</td></tr>
+    <tr><th>Cameras</th><td>Three, in a triangle cluster</td></tr>
+    <tr><th>Stylus</th><td>Internal slot, tip-first, push-to-eject</td></tr>
+    <tr><th>Stand</th><td>Fold-out, works front-facing and back-facing</td></tr>
+    <tr><th>PC link</th><td>Remote, mousepad, shortcuts, Claude Code approvals</td></tr>
+    <tr><th>Colours</th><td>Orange body, peach back panel, hot orange accents</td></tr>
+  </table>
+</section>
+
+<section id="licence">
+  <div class="licence">
+    <h2>Licence and use</h2>
+    <ul>
+      <li>The Tri-Phone idea, name, layout and artwork are the original work of <b>wized2</b>.</li>
+      <li>You must buy a licence before you copy, build, sell, remix or show it as your own.</li>
+      <li>This page is a concept demo. It is not a store and no phone is for sale.</li>
+    </ul>
+    <a class="btn p" href="https://github.com/wized2" rel="noopener">Contact wized2 to licence</a>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">&copy; 2026 wized2. All rights reserved. Tri-Phone is a concept design, not a real product.</div></footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var screen=$('#screen'),mode='clock',stand='front';
+  function pad(n){return n<10?'0'+n:''+n}
+  function time(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
+  function draw(){
+    if(mode==='clock'){
+      screen.innerHTML='<small>'+(stand==='front'?'Front screen · customisable clock':'Rear display · always-on clock')+'</small><div class="big" id="ct">'+time()+'</div><small>Alarm 07:00 · Battery 82%</small>';
+    }else if(mode==='claude'){
+      screen.innerHTML='<small>Claude Code on your PC</small><div class="req" id="req">Run <code>npm test</code> in <code>/project</code>?<div class="row"><button class="ok" type="button" id="yes">Approve</button><button class="no" type="button" id="deny">Deny</button></div></div>';
+      $('#yes').onclick=function(){$('#req').textContent='Approved. Command sent to your PC.'};
+      $('#deny').onclick=function(){$('#req').textContent='Denied. Nothing was run.'};
+    }else{
+      screen.innerHTML='<small>Mousepad</small><div class="pad" id="pad" tabindex="0">Drag here to move the cursor</div><small id="xy">x 0 · y 0</small>';
+      var p=$('#pad');
+      p.addEventListener('pointermove',function(e){var r=p.getBoundingClientRect();$('#xy').textContent='x '+Math.round(e.clientX-r.left)+' · y '+Math.round(e.clientY-r.top)});
+    }
+  }
+  document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});draw()}});
+  document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){stand=b.dataset.s;document.querySelectorAll('[data-s]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    $('#standNote').textContent=stand==='front'?'Front-facing: the big screen is a customisable clock, alarm or dashboard.':'Back-facing: the rear display shows the time so the main screen can sleep and save battery.';draw()}});
+  var slot=$('#slot'),eb=$('#eject');
+  eb.onclick=function(){var o=slot.classList.toggle('out');eb.setAttribute('aria-pressed',o);eb.textContent=o?'Press to lock stylus in':'Press to eject stylus'};
+  setInterval(function(){var c=$('#ct'),r=$('#rearT');if(c)c.textContent=time();if(r)r.textContent=time()},10000);
+  $('#rearT').textContent=time();
+  draw();
+})();
+</script>
+</body>
+</html>
